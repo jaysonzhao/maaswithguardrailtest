@@ -1,0 +1,1 @@
+count(kserve_vllm:num_requests_waiting)

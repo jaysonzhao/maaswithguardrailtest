@@ -1,0 +1,689 @@
+{
+  "comparisons": [
+    {
+      "common_sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "different_common_variables": [],
+      "peer": "dashboard-2-llm-d-traffic-admin",
+      "same_variant": true,
+      "utilization": "dashboard-3-llm-d-utilization-admin"
+    },
+    {
+      "common_sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "different_common_variables": [],
+      "peer": "dashboard-4-llm-d-performance-admin",
+      "same_variant": true,
+      "utilization": "dashboard-3-llm-d-utilization-admin"
+    }
+  ],
+  "dashboards": [
+    {
+      "admin_variant": true,
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "name": "dashboard-2-llm-d-traffic-admin",
+      "owners": [
+        "Kserve"
+      ],
+      "panel_count": 6,
+      "queries": [
+        {
+          "metrics": [],
+          "panel": "Error breakdown by code",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "656d1afbc652",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Error rate",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "6f03c43d70ca",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model token consumption",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "e66f47a7baf5",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model token consumption",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "206c00c4773c",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model token consumption",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "2d6df2c825a5",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model traffic distribution",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "164af47e6e39",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Throughput (req/s)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "e4c41ed881e3",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Throughput (req/s)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "e1dfc80ce9b9",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Token throughput (tokens/s)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "ca544c1595a3",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Token throughput (tokens/s)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "69711c144c21",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Token throughput (tokens/s)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "c611080ee9cc",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        }
+      ],
+      "review": [
+        "Scoped datasource with wildcard All. Check concrete namespace parameters."
+      ],
+      "sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "tab": "traffic",
+      "variable_sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "variables": {
+        "model_name": {
+          "kind": "PrometheusLabelValuesVariable",
+          "signature": "38f23af4fad8",
+          "source": "data-science-prometheus-datasource"
+        },
+        "namespace": {
+          "kind": "PrometheusLabelValuesVariable",
+          "signature": "9d30e28b7834",
+          "source": "data-science-prometheus-datasource"
+        }
+      }
+    },
+    {
+      "admin_variant": true,
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "name": "dashboard-3-llm-d-utilization-admin",
+      "owners": [
+        "Kserve"
+      ],
+      "panel_count": 7,
+      "queries": [
+        {
+          "metrics": [],
+          "panel": "EPP average queue size",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "0f66c04e285e",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-pod queue size (scheduler view)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "b5654e179e26",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "EPP ready endpoints",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "a376a45e9c25",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [
+            "accelerator_gpu_utilization"
+          ],
+          "panel": "GPU utilization",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "b4a8d33d5f84",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Preemption rate",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "65b0a55cb9ef",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [
+            "kserve_vllm:num_requests_running"
+          ],
+          "panel": "Requests running",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "82150daaf16b",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [
+            "kserve_vllm:num_requests_waiting"
+          ],
+          "panel": "Requests waiting",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "7d1b6665f1fd",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        }
+      ],
+      "review": [
+        "Scoped datasource with wildcard All. Check concrete namespace parameters."
+      ],
+      "sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "tab": "utilization",
+      "variable_sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "variables": {
+        "model_name": {
+          "kind": "PrometheusLabelValuesVariable",
+          "signature": "38f23af4fad8",
+          "source": "data-science-prometheus-datasource"
+        },
+        "namespace": {
+          "kind": "PrometheusLabelValuesVariable",
+          "signature": "9d30e28b7834",
+          "source": "data-science-prometheus-datasource"
+        }
+      }
+    },
+    {
+      "admin_variant": true,
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "name": "dashboard-4-llm-d-performance-admin",
+      "owners": [
+        "Kserve"
+      ],
+      "panel_count": 10,
+      "queries": [
+        {
+          "metrics": [],
+          "panel": "E2E request latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "16c457985faf",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "E2E request latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "f9d9ddee5672",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "E2E request latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "4407f9b1ea6c",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "EPP scheduling latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "44acf042b045",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "EPP scheduling latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "8d79c6444e08",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "EPP scheduling latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "8fc96d8aaa2c",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Inter-token latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "2740e86f9534",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Inter-token latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "189d2073a329",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Inter-token latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "34312f1ce341",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "KV cache hit rate",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "6cec51d1028a",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [
+            "kserve_vllm:kv_cache_usage_perc"
+          ],
+          "panel": "KV cache usage",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "06c1b6d6c9b8",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model TTFT",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "436293e128e3",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model TTFT",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "738fa00f5722",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-model TTFT",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "163999dff8b5",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Per-pod cache hit rate",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "41eed09210ea",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [
+            "kserve_vllm:kv_cache_usage_perc"
+          ],
+          "panel": "Per-pod KV cache usage",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "2d136e670a39",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Prefill / decode latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "7a864074c93c",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Prefill / decode latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "75f93d91f3ec",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Prefill / decode latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "01ed9eb43adf",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Prefill / decode latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "1347d121610b",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Prefill / decode latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "888ef11c5edb",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Prefill / decode latency",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "ff31f3b49274",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Time to first token (TTFT)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "a9ae7cd06d1e",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Time to first token (TTFT)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "79125df36c4b",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        },
+        {
+          "metrics": [],
+          "panel": "Time to first token (TTFT)",
+          "plugin": "PrometheusTimeSeriesQuery",
+          "signature": "f79fc7935862",
+          "source": "data-science-prometheus-datasource",
+          "vars": [
+            "model_name",
+            "namespace"
+          ]
+        }
+      ],
+      "review": [
+        "Scoped datasource with wildcard All. Check concrete namespace parameters."
+      ],
+      "sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "tab": "performance",
+      "variable_sources": [
+        "data-science-prometheus-datasource"
+      ],
+      "variables": {
+        "model_name": {
+          "kind": "PrometheusLabelValuesVariable",
+          "signature": "38f23af4fad8",
+          "source": "data-science-prometheus-datasource"
+        },
+        "namespace": {
+          "kind": "PrometheusLabelValuesVariable",
+          "signature": "9d30e28b7834",
+          "source": "data-science-prometheus-datasource"
+        }
+      }
+    }
+  ],
+  "datasources": [
+    {
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "default": false,
+      "kind": "PrometheusDatasource",
+      "name": "cluster-prometheus-datasource",
+      "namespace_param": "absent",
+      "restricted_hint": false
+    },
+    {
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "default": false,
+      "kind": "PrometheusDatasource",
+      "name": "cluster-prometheus-tenancy-datasource",
+      "namespace_param": "queryparam",
+      "restricted_hint": false
+    },
+    {
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "default": true,
+      "kind": "PrometheusDatasource",
+      "name": "data-science-prometheus-datasource",
+      "namespace_param": "queryparam",
+      "restricted_hint": false
+    },
+    {
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "default": false,
+      "kind": "LokiDatasource",
+      "name": "usage-logs-all",
+      "namespace_param": "absent",
+      "restricted_hint": false
+    },
+    {
+      "conditions": {
+        "Available": "True",
+        "Degraded": "False"
+      },
+      "default": false,
+      "kind": "LokiDatasource",
+      "name": "usage-logs-multi-tenancy",
+      "namespace_param": "absent",
+      "restricted_hint": false
+    }
+  ],
+  "dsci": {
+    "conditions": {
+      "AlertingAvailable": "False",
+      "Available": "True",
+      "ClusterLogForwarderAvailable": "False",
+      "Degraded": "False",
+      "LokiStackAvailable": "False",
+      "MonitoringDependenciesReady": "True",
+      "MonitoringReady": "True",
+      "MonitoringStackAvailable": "True",
+      "NodeMetricsEndpointAvailable": "True",
+      "OpenTelemetryCollectorAvailable": "True",
+      "PersesAvailable": "True",
+      "Ready": "False",
+      "TempoAvailable": "False",
+      "ThanosQuerierAvailable": "True",
+      "UsageLogsCollectorAvailable": "False"
+    },
+    "management": "Managed",
+    "namespace": "redhat-ods-monitoring"
+  },
+  "logs": {},
+  "monitoring_namespace": "redhat-ods-monitoring",
+  "notes": []
+}

@@ -1,0 +1,21 @@
+# EXAMPLE ONLY. Review the live CLI preview instead of applying this file.
+apiVersion: tempo.grafana.com/v1alpha1
+kind: TempoMonolithic
+metadata:
+  namespace: nemo-observe
+  name: nemo
+spec:
+  storage:
+    traces:
+      backend: pv
+      size: 10Gi
+  ingestion:
+    otlp:
+      grpc:
+        enabled: true
+  multitenancy:
+    mode: openshift
+    authentication:
+    - tenantName: nemo-guardrails
+      tenantId: df0a3dca-43cf-4236-870d-a2de6fcec9c7
+    enabled: true

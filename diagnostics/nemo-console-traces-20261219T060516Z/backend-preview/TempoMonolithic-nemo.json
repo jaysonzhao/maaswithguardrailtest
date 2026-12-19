@@ -1,0 +1,36 @@
+{
+  "apiVersion": "tempo.grafana.com/v1alpha1",
+  "kind": "TempoMonolithic",
+  "metadata": {
+    "namespace": "nemo-observe",
+    "name": "nemo",
+    "labels": {
+      "app.kubernetes.io/managed-by": "oss-nemo-console-traces"
+    }
+  },
+  "spec": {
+    "storage": {
+      "traces": {
+        "backend": "pv",
+        "size": "10Gi"
+      }
+    },
+    "ingestion": {
+      "otlp": {
+        "grpc": {
+          "enabled": true
+        }
+      }
+    },
+    "multitenancy": {
+      "mode": "openshift",
+      "authentication": [
+        {
+          "tenantName": "nemo-guardrails",
+          "tenantId": "80b8d435-90a0-564f-aaf7-d4bb86d9a1ec"
+        }
+      ],
+      "enabled": true
+    }
+  }
+}

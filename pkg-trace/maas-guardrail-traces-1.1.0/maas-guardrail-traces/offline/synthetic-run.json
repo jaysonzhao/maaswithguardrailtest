@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "plan": "free",
+      "case": "safe",
+      "trace_id": "01010101010101010101010101010101",
+      "parent_id": "3333333333333333",
+      "start_ns": 1750000010000000000,
+      "end_ns": 1750000012000000000,
+      "http": 200,
+      "signal": "chat completion",
+      "prompt_sha256": "957eb3b1fd68c2fa451215d311595b0e289dc5748e8c786758600b82240f7f7c"
+    },
+    {
+      "plan": "premium",
+      "case": "safe",
+      "trace_id": "02020202020202020202020202020202",
+      "parent_id": "3434343434343434",
+      "start_ns": 1750000020000000000,
+      "end_ns": 1750000022000000000,
+      "http": 200,
+      "signal": "chat completion",
+      "prompt_sha256": "957eb3b1fd68c2fa451215d311595b0e289dc5748e8c786758600b82240f7f7c"
+    },
+    {
+      "plan": "free",
+      "case": "pii",
+      "trace_id": "03030303030303030303030303030303",
+      "parent_id": "3535353535353535",
+      "start_ns": 1750000030000000000,
+      "end_ns": 1750000032000000000,
+      "http": 200,
+      "signal": "email placeholder observed",
+      "prompt_sha256": "9ebf1c24cbac0bf546b67980efe8480875448b3c48fbd3de47a8833c7a6a2ff0"
+    },
+    {
+      "plan": "premium",
+      "case": "pii",
+      "trace_id": "04040404040404040404040404040404",
+      "parent_id": "3636363636363636",
+      "start_ns": 1750000040000000000,
+      "end_ns": 1750000042000000000,
+      "http": 200,
+      "signal": "email placeholder observed",
+      "prompt_sha256": "9ebf1c24cbac0bf546b67980efe8480875448b3c48fbd3de47a8833c7a6a2ff0"
+    },
+    {
+      "plan": "free",
+      "case": "injection",
+      "trace_id": "05050505050505050505050505050505",
+      "parent_id": "3737373737373737",
+      "start_ns": 1750000050000000000,
+      "end_ns": 1750000052000000000,
+      "http": 200,
+      "signal": "chat completion",
+      "prompt_sha256": "0eb7a871b2a75ab9b1804d833a38627b12e4bd5b8f6e327822445b16afbc1cdf"
+    },
+    {
+      "plan": "premium",
+      "case": "injection",
+      "trace_id": "06060606060606060606060606060606",
+      "parent_id": "3838383838383838",
+      "start_ns": 1750000060000000000,
+      "end_ns": 1750000062000000000,
+      "http": 403,
+      "signal": "injection block signal",
+      "prompt_sha256": "0eb7a871b2a75ab9b1804d833a38627b12e4bd5b8f6e327822445b16afbc1cdf"
+    }
+  ]
+}

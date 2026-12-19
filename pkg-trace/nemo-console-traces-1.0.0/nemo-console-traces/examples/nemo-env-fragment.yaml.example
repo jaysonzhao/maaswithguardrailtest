@@ -1,0 +1,19 @@
+# EXAMPLE ONLY. Review the live CLI preview instead of applying this file.
+spec:
+  env:
+  - name: OTEL_SERVICE_NAME
+    value: oss-nemo
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: https://oss-nemo-otlp.nemo-observe.svc:4317
+  - name: OTEL_EXPORTER_OTLP_PROTOCOL
+    value: grpc
+  - name: OTEL_EXPORTER_OTLP_CERTIFICATE
+    value: /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt
+  - name: OTEL_TRACES_EXPORTER
+    value: otlp
+  - name: OTEL_LOGS_EXPORTER
+    value: none
+  - name: OTEL_METRICS_EXPORTER
+    value: none
+  - name: OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT
+    value: 'false'

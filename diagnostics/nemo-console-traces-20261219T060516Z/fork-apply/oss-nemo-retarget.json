@@ -1,0 +1,26 @@
+[
+  {
+    "op": "test",
+    "path": "/metadata/uid",
+    "value": "19e5f719-4ebb-473a-8cce-9505eee3fe71"
+  },
+  {
+    "op": "test",
+    "path": "/metadata/resourceVersion",
+    "value": "58428547"
+  },
+  {
+    "op": "replace",
+    "path": "/spec/nemoConfigs/0/configMaps",
+    "value": [
+      "oss-default-pii"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/spec/nemoConfigs/1/configMaps",
+    "value": [
+      "oss-default-injection"
+    ]
+  }
+]

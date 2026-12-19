@@ -1,0 +1,28 @@
+{
+  "spec": {
+    "config": {
+      "processors": {
+        "filter/drop-readiness": {
+          "error_mode": "ignore",
+          "traces": {
+            "span": [
+              "name == \"nemo.operation\""
+            ]
+          }
+        }
+      },
+      "service": {
+        "pipelines": {
+          "traces": {
+            "processors": [
+              "memory_limiter",
+              "transform/privacy",
+              "filter/drop-readiness",
+              "batch"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

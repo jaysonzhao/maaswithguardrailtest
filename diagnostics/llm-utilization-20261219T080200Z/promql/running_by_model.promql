@@ -1,0 +1,1 @@
+count by (model_name) (kserve_vllm:num_requests_running)

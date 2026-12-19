@@ -1,0 +1,21 @@
+[
+ {
+  "op": "test",
+  "path": "/metadata/uid",
+  "value": "5dceb398-64fd-45b6-99a1-1a02b48e0797"
+ },
+ {
+  "op": "test",
+  "path": "/metadata/resourceVersion",
+  "value": "58759590"
+ },
+ {
+  "op": "replace",
+  "path": "/spec/config/processors/transform~1privacy/trace_statements/3/statements",
+  "value": [
+   "delete_matching_keys(attributes, \".*\") where name != \"guardrails.user_message\"",
+   "keep_keys(attributes, [\"user_message\", \"message\", \"content\", \"guardrails.user_message\", \"text\", \"body\", \"user_message.content\"]) where name == \"guardrails.user_message\"",
+   "set(name, \"nemo.event\") where name != \"guardrails.user_message\""
+  ]
+ }
+]

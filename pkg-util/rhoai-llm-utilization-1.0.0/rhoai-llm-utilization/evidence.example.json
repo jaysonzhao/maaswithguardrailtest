@@ -1,0 +1,36 @@
+[
+  {
+    "panel": "GPU utilization",
+    "endpoint": "query_range",
+    "status": 400,
+    "start": 1800000000,
+    "end": 1800001800,
+    "step": 0,
+    "query": "accelerator_gpu_utilization",
+    "namespace": "demo",
+    "errorType": "bad_data",
+    "error": "zero or negative query resolution step"
+  },
+  {
+    "panel": "Requests waiting",
+    "endpoint": "query_range",
+    "status": 400,
+    "start": 1800000000,
+    "end": 1800001800,
+    "step": 0,
+    "query": "kserve_vllm:num_requests_waiting",
+    "namespace": "demo",
+    "errorType": "bad_data",
+    "error": "zero or negative query resolution step"
+  },
+  {
+    "panel": "LLM Traffic",
+    "endpoint": "query_range",
+    "status": 200,
+    "start": 1800000000,
+    "end": 1800001800,
+    "step": "60s",
+    "query": "sum(up)",
+    "namespace": "demo"
+  }
+]

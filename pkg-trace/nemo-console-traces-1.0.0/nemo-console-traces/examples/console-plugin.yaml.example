@@ -1,0 +1,7 @@
+# EXAMPLE ONLY. Review the live CLI preview instead of applying this file.
+apiVersion: observability.openshift.io/v1alpha1
+kind: UIPlugin
+metadata:
+  name: distributed-tracing
+spec:
+  type: DistributedTracing

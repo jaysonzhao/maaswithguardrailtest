@@ -1,0 +1,13 @@
+interface:
+  display_name: Repair MaaS Guardrail Traces
+  short_description: Show prompts and check PII and injection traces
+  default_prompt: Use $repair-maas-guardrail-traces to show synthetic prompt content in OpenShift Observe Traces, verify both gateway policies and plan native capture only for an isolated lab.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

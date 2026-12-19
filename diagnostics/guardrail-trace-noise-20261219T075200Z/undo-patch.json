@@ -1,0 +1,20 @@
+{
+  "spec": {
+    "config": {
+      "processors": {
+        "filter/drop-readiness": null
+      },
+      "service": {
+        "pipelines": {
+          "traces": {
+            "processors": [
+              "memory_limiter",
+              "transform/privacy",
+              "batch"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

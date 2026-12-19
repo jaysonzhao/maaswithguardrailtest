@@ -1,0 +1,20 @@
+# EXAMPLE ONLY. Review the live CLI preview instead of applying this file.
+apiVersion: tempo.grafana.com/v1alpha1
+kind: TempoStack
+metadata:
+  namespace: nemo-observe
+  name: nemo
+spec:
+  storage:
+    secret:
+      name: example-s3
+      type: s3
+  storageSize: 10Gi
+  tenants:
+    mode: openshift
+    authentication:
+    - tenantName: nemo-guardrails
+      tenantId: df0a3dca-43cf-4236-870d-a2de6fcec9c7
+  template:
+    gateway:
+      enabled: true

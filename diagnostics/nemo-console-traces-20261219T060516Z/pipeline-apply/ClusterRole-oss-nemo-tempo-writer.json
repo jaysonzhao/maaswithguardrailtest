@@ -1,0 +1,26 @@
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "ClusterRole",
+  "metadata": {
+    "name": "oss-nemo-tempo-writer",
+    "labels": {
+      "app.kubernetes.io/managed-by": "oss-nemo-console-traces"
+    }
+  },
+  "rules": [
+    {
+      "apiGroups": [
+        "tempo.grafana.com"
+      ],
+      "resources": [
+        "nemo-guardrails"
+      ],
+      "resourceNames": [
+        "traces"
+      ],
+      "verbs": [
+        "create"
+      ]
+    }
+  ]
+}

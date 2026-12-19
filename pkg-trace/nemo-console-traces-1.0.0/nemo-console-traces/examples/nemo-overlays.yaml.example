@@ -1,0 +1,24 @@
+# EXAMPLE ONLY. Review the live CLI preview instead of applying this file.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oss-nemo-trace-pii
+  namespace: redhat-ods-applications
+  labels:
+    app.kubernetes.io/managed-by: oss-nemo-console-traces
+immutable: true
+data:
+  zz-oss-nemo-tracing.yaml: "tracing:\n  enabled: true\n  span_format: opentelemetry\n  enable_content_capture: false\n  adapters:\n\
+    \    - name: OpenTelemetry\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oss-nemo-trace-injection
+  namespace: redhat-ods-applications
+  labels:
+    app.kubernetes.io/managed-by: oss-nemo-console-traces
+immutable: true
+data:
+  zz-oss-nemo-tracing.yaml: "tracing:\n  enabled: true\n  span_format: opentelemetry\n  enable_content_capture: false\n  adapters:\n\
+    \    - name: OpenTelemetry\n"

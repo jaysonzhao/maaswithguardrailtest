@@ -1,0 +1,1 @@
+count by (exported_namespace) (kserve_vllm:num_requests_running)

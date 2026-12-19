@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "server": "https://api.ocp.qmgmn.sandbox483.opentlc.com:6443",
+  "info": {
+    "maps": [
+      {
+        "id": "default-pii",
+        "index": 0,
+        "previous": "oss-default-pii",
+        "clone": "oss-capture-default-pii-3970546e1bc0"
+      },
+      {
+        "id": "default-injection",
+        "index": 0,
+        "previous": "oss-default-injection",
+        "clone": "oss-capture-default-injection-58fffe35d0a6"
+      }
+    ],
+    "previous_env": "false"
+  },
+  "provider": {
+    "uid": "19e5f719-4ebb-473a-8cce-9505eee3fe71",
+    "before": "7777ce69b89c59457a2021fd22e9f075f8264398d47e4f3b2b897ce9beb4a4e9",
+    "after": "9c32271f3b9dd9281efe209a5a6473561c2c848ac17868e19c5131c081e7a593"
+  },
+  "collector": {
+    "uid": "5dceb398-64fd-45b6-99a1-1a02b48e0797",
+    "before": "73247552505583c5b8fa91edc63404e8d7a4b987f7be2fd3cbb196d5680ee40a",
+    "after": "99cc2f094db1fa2ebda3eb50b423f2e28d49b369b2d84863702942d303720e0e"
+  }
+}

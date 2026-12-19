@@ -1,0 +1,15 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "oss-nemo-trace-pii",
+    "namespace": "models-as-a-service",
+    "labels": {
+      "app.kubernetes.io/managed-by": "oss-nemo-console-traces"
+    }
+  },
+  "immutable": true,
+  "data": {
+    "zz-oss-nemo-tracing.yaml": "tracing:\n  enabled: true\n  span_format: opentelemetry\n  enable_content_capture: false\n  adapters:\n    - name: OpenTelemetry\n"
+  }
+}

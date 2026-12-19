@@ -1,0 +1,28 @@
+{
+  "server": "https://api.ocp.qmgmn.sandbox483.opentlc.com:6443",
+  "resource": "dscinitializations.dscinitialization.opendatahub.io",
+  "namespace": null,
+  "name": "default-dsci",
+  "uid": "5394d4b4-4a7d-45fb-9db1-8e883d5dabcf",
+  "previousResourceVersion": "56450780",
+  "before": {
+    "spec.monitoring.usageLogs.storage": {
+      "present": false,
+      "value": null
+    },
+    "spec.monitoring.usageLogs.size": {
+      "present": false,
+      "value": null
+    }
+  },
+  "requested": {
+    "spec.monitoring.usageLogs.storage": {
+      "type": "s3",
+      "secretName": "maas-usage-s3",
+      "credentialMode": "static",
+      "storageClassName": "gp3-csi"
+    },
+    "spec.monitoring.usageLogs.size": "1x.demo"
+  },
+  "note": "Pre-change receipt only. Check live state. Do not blindly reverse storage or migration."
+}

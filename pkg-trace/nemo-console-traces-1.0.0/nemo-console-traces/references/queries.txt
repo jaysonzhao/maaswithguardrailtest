@@ -1,0 +1,28 @@
+OpenShift console → Observe → Traces
+Select the instance and Tempo tenant. Start with a 15-minute window.
+Use Service Name = oss-nemo, or paste one TraceQL expression at a time.
+
+All shared provider traces
+{ resource.service.name = "oss-nemo" }
+
+Observed PII rail or action
+{ resource.service.name = "oss-nemo" && span.nemo.check = "pii" }
+
+Observed prompt-injection rail or action
+{ resource.service.name = "oss-nemo" && span.nemo.check = "prompt-injection" }
+
+Observed stop signal
+{ resource.service.name = "oss-nemo" && span.nemo.stopped = true }
+
+Input rails
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" }
+
+Output rails, only if the policy has Output enabled
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "output" }
+
+Spans with error status
+{ resource.service.name = "oss-nemo" && status = error }
+
+Check labels are derived only when the NeMo build supplies recognizable metadata.
+An execution stop can be a normal guardrail decision. A missing tag does not prove a pass.
+Do not expect two service names or a shared end-to-end trace unless propagation is verified.

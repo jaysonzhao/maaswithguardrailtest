@@ -1,0 +1,6 @@
+tracing:
+  enabled: true
+  span_format: opentelemetry
+  enable_content_capture: false
+  adapters:
+    - name: OpenTelemetry

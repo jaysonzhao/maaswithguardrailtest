@@ -1,0 +1,6 @@
+# Optional content features only. Resolve these from an approved Python index.
+# Native NeMo configuration editing
+PyYAML>=6.0.2,<7
+# Synthetic OTLP client span publishing
+grpcio>=1.60,<2
+opentelemetry-proto>=1.25,<2

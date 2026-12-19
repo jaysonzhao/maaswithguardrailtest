@@ -1,0 +1,1 @@
+count(vllm:num_requests_running)

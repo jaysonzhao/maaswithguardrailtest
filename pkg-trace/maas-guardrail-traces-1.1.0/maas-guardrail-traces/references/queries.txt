@@ -1,0 +1,37 @@
+OpenShift web console → Observe → Traces
+Instance nemo-observe/nemo     Tempo tenant nemo-guardrails
+Select a window covering the printed UTC times. Paste one expression at a time.
+No prompt text, subscription keys or user identifiers are needed.
+
+Both labelled input checks, excluding routine readiness probes
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check =~ "pii|prompt-injection" }
+
+PII execution
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check = "pii" }
+
+Prompt-injection execution
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check = "prompt-injection" }
+
+Stopped input injection
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check = "prompt-injection" && span.nemo.stopped = true }
+
+Traces containing both input checks, which may live on different spans
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check = "pii" } && { resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check = "prompt-injection" }
+
+Inspect a single request with the trace-ID lookup in the UI, using the exact client_trace_id from the probe. If no trace ID matches, inspect labelled traces in the UTC window. A time-only match cannot prove that the gateway propagated context or identify the caller.
+
+Prompt content examples (clear the previous service filter first)
+CLI demo prompts on a sender span. Expand maas.chat → demo.prompt
+{ resource.service.name = "maas-guardrail-demo" }
+
+Synthetic PII client prompt
+{ resource.service.name = "maas-guardrail-demo" && span.demo.case = "pii" }
+
+Premium synthetic injection client prompt
+{ resource.service.name = "maas-guardrail-demo" && span.demo.plan = "premium" && span.demo.case = "injection" }
+
+Joined trace with the synthetic client and a labelled input span, if context is propagated
+{ resource.service.name = "maas-guardrail-demo" } && { resource.service.name = "oss-nemo" && span.nemo.check =~ "pii|prompt-injection" }
+
+Native mode. Open the matching trace and inspect guardrails.request.input on guardrails.request, guardrails.rail.input on a rail span with nemo.phase=input, or Events → guardrails.user_message. These fields vary by engine. A native span on another trace ID cannot establish linkage to the CLI caller.
+{ resource.service.name = "oss-nemo" && span.nemo.phase = "input" && span.nemo.check =~ "pii|prompt-injection" }

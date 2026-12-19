@@ -1,0 +1,12 @@
+[
+  {
+    "op": "test",
+    "path": "/metadata/resourceVersion",
+    "value": "58180763"
+  },
+  {
+    "op": "add",
+    "path": "/data/zz-oss-nemo-tracing.yaml",
+    "value": "tracing:\n  enabled: true\n  span_format: opentelemetry\n  enable_content_capture: false\n  adapters:\n    - name: OpenTelemetry\n"
+  }
+]

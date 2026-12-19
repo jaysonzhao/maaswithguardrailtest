@@ -1,0 +1,65 @@
+[
+  {
+    "op": "test",
+    "path": "/metadata/uid",
+    "value": "19e5f719-4ebb-473a-8cce-9505eee3fe71"
+  },
+  {
+    "op": "test",
+    "path": "/metadata/resourceVersion",
+    "value": "58182382"
+  },
+  {
+    "op": "add",
+    "path": "/spec/nemoConfigs/0/configMaps/-",
+    "value": "oss-nemo-trace-pii"
+  },
+  {
+    "op": "add",
+    "path": "/spec/nemoConfigs/1/configMaps/-",
+    "value": "oss-nemo-trace-injection"
+  },
+  {
+    "op": "add",
+    "path": "/metadata/annotations/demo.openshift.ai~1nemo-tracing",
+    "value": "v1-absent-96da5e4a39ee645e"
+  },
+  {
+    "op": "add",
+    "path": "/spec/env",
+    "value": [
+      {
+        "name": "OTEL_SERVICE_NAME",
+        "value": "oss-nemo"
+      },
+      {
+        "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+        "value": "https://oss-nemo-otlp.nemo-observe.svc:4317"
+      },
+      {
+        "name": "OTEL_EXPORTER_OTLP_PROTOCOL",
+        "value": "grpc"
+      },
+      {
+        "name": "OTEL_EXPORTER_OTLP_CERTIFICATE",
+        "value": "/var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt"
+      },
+      {
+        "name": "OTEL_TRACES_EXPORTER",
+        "value": "otlp"
+      },
+      {
+        "name": "OTEL_LOGS_EXPORTER",
+        "value": "none"
+      },
+      {
+        "name": "OTEL_METRICS_EXPORTER",
+        "value": "none"
+      },
+      {
+        "name": "OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT",
+        "value": "false"
+      }
+    ]
+  }
+]
