@@ -1,0 +1,38 @@
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "Role",
+  "metadata": {
+    "name": "guardrail-lab-reader",
+    "namespace": "ng-maas-privacy",
+    "uid": "45a31b22-8279-49a2-8129-c3272b6cc2ad",
+    "labels": {
+      "app.kubernetes.io/managed-by": "guardrail-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"rbac.authorization.k8s.io/v1\",\"kind\":\"Role\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/managed-by\":\"guardrail-lab\"},\"name\":\"guardrail-lab-reader\",\"namespace\":\"ng-maas-privacy\"},\"rules\":[{\"apiGroups\":[\"maas.opendatahub.io\"],\"resourceNames\":[\"guard-privacy\"],\"resources\":[\"maasmodelrefs\"],\"verbs\":[\"get\"]}]}\n"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": null,
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": [
+    {
+      "apiGroups": [
+        "maas.opendatahub.io"
+      ],
+      "resourceNames": [
+        "guard-privacy"
+      ],
+      "resources": [
+        "maasmodelrefs"
+      ],
+      "verbs": [
+        "get"
+      ]
+    }
+  ],
+  "automountServiceAccountToken": null
+}

@@ -1,0 +1,23 @@
+apiVersion: console.openshift.io/v1
+kind: ConsolePlugin
+metadata:
+  name: guardrail-lab
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+spec:
+  displayName: Guardrail Lab
+  backend:
+    type: Service
+    service:
+      name: guardrail-lab-console
+      namespace: maas-guardrails-ui
+      port: 443
+      basePath: /
+  proxy:
+    - alias: lab
+      authorization: UserToken
+      endpoint:
+        type: Service
+        service:
+          name: guardrail-lab-console
+          namespace: maas-guardrails-ui
+          port: 443

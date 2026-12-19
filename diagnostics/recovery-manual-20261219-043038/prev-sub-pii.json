@@ -1,0 +1,48 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSSubscription",
+  "metadata": {
+    "name": "preview-oss-pii-only",
+    "namespace": "models-as-a-service",
+    "uid": "77e20e05-76e9-42a9-ae0f-f040e446709e",
+    "labels": {
+      "app.kubernetes.io/managed-by": "oss-dashboard-preview",
+      "demo.openshift.ai/mode": "preview",
+      "demo.openshift.ai/tenant-uid": "227ec807-56c0-4727-819a-dd7fcc832fd6"
+    },
+    "annotations": {
+      "openshift.io/description": "Dashboard preview only. No guardrails here. Run enforcement tests on rails-lab."
+    },
+    "finalizers": [
+      "maas.opendatahub.io/subscription-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRefs": [
+      {
+        "name": "gpt-oss-20b",
+        "namespace": "llm",
+        "tokenRateLimits": [
+          {
+            "limit": 20000,
+            "window": "1m"
+          }
+        ]
+      }
+    ],
+    "owner": {
+      "groups": [
+        {
+          "name": "oss-preview-pii-227ec807-56c0-4727-819a-dd7fcc832fd6"
+        }
+      ]
+    },
+    "priority": 10
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

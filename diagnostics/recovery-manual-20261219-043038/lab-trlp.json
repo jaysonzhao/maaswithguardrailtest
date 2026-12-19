@@ -1,0 +1,65 @@
+{
+  "apiVersion": "kuadrant.io/v1alpha1",
+  "kind": "TokenRateLimitPolicy",
+  "metadata": {
+    "name": "gateway-default-deny-rails-lab",
+    "namespace": "openshift-ingress",
+    "uid": "e0f5c26e-a1b5-4d96-8461-73761c40f0c1",
+    "labels": {
+      "app.kubernetes.io/component": "api",
+      "app.kubernetes.io/managed-by": "maas-controller",
+      "app.kubernetes.io/name": "maas-api",
+      "app.kubernetes.io/part-of": "models-as-a-service",
+      "app.opendatahub.io/modelsasservice": "true",
+      "maas.opendatahub.io/tenant-name": "rails-lab",
+      "maas.opendatahub.io/tenant-namespace": "ai-tenant-rails-lab"
+    },
+    "annotations": null,
+    "finalizers": null,
+    "ownerReferences": [
+      {
+        "apiVersion": "maas.opendatahub.io/v1alpha1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Config",
+        "name": "default",
+        "uid": "ebfa69ee-2710-4350-97b8-5d43ef4866e1"
+      }
+    ]
+  },
+  "spec": {
+    "defaults": {
+      "limits": {
+        "deny-all-by-default": {
+          "counters": [
+            {
+              "expression": "auth.identity.userid"
+            }
+          ],
+          "rates": [
+            {
+              "limit": 0,
+              "window": "1m"
+            }
+          ],
+          "when": [
+            {
+              "predicate": "!request.path.startsWith(\"/maas-api\") && !request.path.startsWith(\"/v1/models\") && !request.path.startsWith(\"/v1/subscriptions\") && !request.path.startsWith(\"/v1/api-keys\") && !(request.path == \"/v1/me\") && !request.path.startsWith(\"/maas-portal\") && !request.path.startsWith(\"/oauth2\")"
+            }
+          ]
+        }
+      },
+      "strategy": "atomic"
+    },
+    "targetRef": {
+      "group": "gateway.networking.k8s.io",
+      "kind": "Gateway",
+      "name": "rails-lab-gateway"
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

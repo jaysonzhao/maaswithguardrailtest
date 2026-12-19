@@ -1,0 +1,116 @@
+Cluster api.ocp.qmgmn.sandbox483.opentlc.com
+
+UTC 2026-12-19T04:08:43.873844+00:00
+RHCL rhcl-operator.v1.5.2 Succeeded InstallSucceeded
+OPERATOR ready/desired 1 / 1
+  manager requests {'cpu': '200m', 'memory': '350Mi'} limits {'cpu': '200m', 'memory': '500Mi'}
+  readinessProbe timeout 1 period 10 failures 3
+  livenessProbe timeout 1 period 20 failures 3
+NODE ip-10-0-28-205.us-east-2.compute.internal Ready True DiskPressure True MemoryPressure False
+TENANT models-as-a-service gateway openshift-ingress maas-default-gateway phase Active
+TENANT rails-lab gateway openshift-ingress rails-lab-gateway phase Active
+MODEL llm gateway refs [('openshift-ingress', 'maas-default-gateway')] ready True
+MODEL oss-rails-lab gateway refs [('openshift-ingress', 'rails-lab-gateway')] ready False
+POD kuadrant-operator-controller-manager-68d49b4779-wvzsj node ip-10-0-9-127.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE manager CPU 14173285n memory 230904Ki 2026-12-19T04:08:54Z
+  SIGNALS recent instance {'forbidden': 84}
+ENDPOINTS openshift-operators/kuadrant-operator-wasm explicitly Ready 1 of 1 targets kuadrant-operator-controller-manager-68d49b4779-wvzsj
+ENDPOINTS redhat-ai-gateway-infra/maas-api explicitly Ready 1 of 1 targets maas-api-776d5d8998-2cmz9
+ENDPOINTS redhat-ai-gateway-infra/postgres explicitly Ready 1 of 1 targets postgres-579cfbfbb8-nhm67
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd884qgpj node ip-10-0-54-23.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 11646802n memory 333188Ki 2026-12-19T04:08:47Z
+GAP maas-default-gateway-data-science-gateway-class-688556fd884qgpj logs NotFound
+  SIGNALS recent instance no log evidence
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd8877znr node ip-10-0-54-23.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 11355210n memory 346872Ki 2026-12-19T04:08:56Z
+  SIGNALS recent instance {'shim_load_failed': 2, 'fail_closed': 6}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88c6ljf node ip-10-0-93-162.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+GAP pod metrics maas-default-gateway-data-science-gateway-class-688556fd88c6ljf NotFound
+GAP maas-default-gateway-data-science-gateway-class-688556fd88c6ljf logs NotFound
+  SIGNALS recent instance no log evidence
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88ddbmx node ip-10-0-6-97.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 17679793n memory 339296Ki 2026-12-19T04:09:06Z
+  SIGNALS recent instance {'shim_load_failed': 2, 'fail_closed': 2, 'refused': 1}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88fdr6s node ip-10-0-34-199.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 17633551n memory 342228Ki 2026-12-19T04:09:02Z
+  SIGNALS recent instance {'shim_load_failed': 2, 'fail_closed': 2, 'refused': 1}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88gqs2c node ip-10-0-93-162.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+GAP pod metrics maas-default-gateway-data-science-gateway-class-688556fd88gqs2c NotFound
+GAP maas-default-gateway-data-science-gateway-class-688556fd88gqs2c logs NotFound
+  SIGNALS recent instance no log evidence
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88vmb68 node ip-10-0-83-32.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 26213021n memory 356704Ki 2026-12-19T04:09:06Z
+  SIGNALS recent instance {'shim_load_failed': 2, 'fail_closed': 4}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88xxz56 node ip-10-0-9-127.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 18430360n memory 325788Ki 2026-12-19T04:09:06Z
+  SIGNALS recent instance {'shim_load_failed': 2, 'fail_closed': 2, 'refused': 1}
+FILTER kuadrant-auth-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER kuadrant-maas-default-gateway generation 25 WASM name found True retry field present True
+FILTER kuadrant-ratelimiting-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER maas-default-gateway-authn-ssl generation 1 WASM name found False retry field present False
+FILTER maas-gateway-body-buffer-limit generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs-rails-lab generation 1 WASM name found False retry field present False
+FILTER payload-processing generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-filters generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-routes generation 2 WASM name found False retry field present False
+POLICY authpolicies.kuadrant.io maas-gateway-auth [('Accepted', 'True', 'Accepted'), ('Enforced', 'True', 'Enforced')]
+HPA maas-default-gateway-data-science-gateway-class target maas-default-gateway-data-science-gateway-class owns replica set True AbleToScale True
+HPA maas-default-gateway-openshift-default target maas-default-gateway-openshift-default owns replica set False AbleToScale False
+TLS GET /maas-api/health 200
+REVIEW node disk pressure, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd8877znr, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd88ddbmx, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd88fdr6s, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd88vmb68, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd88xxz56
+Waiting for the second sample.
+
+UTC 2026-12-19T04:10:35.904560+00:00
+RHCL rhcl-operator.v1.5.2 Succeeded InstallSucceeded
+OPERATOR ready/desired 1 / 1
+  manager requests {'cpu': '200m', 'memory': '350Mi'} limits {'cpu': '200m', 'memory': '500Mi'}
+  readinessProbe timeout 1 period 10 failures 3
+  livenessProbe timeout 1 period 20 failures 3
+NODE ip-10-0-28-205.us-east-2.compute.internal Ready True DiskPressure True MemoryPressure False
+TENANT models-as-a-service gateway openshift-ingress maas-default-gateway phase Active
+TENANT rails-lab gateway openshift-ingress rails-lab-gateway phase Active
+MODEL llm gateway refs [('openshift-ingress', 'maas-default-gateway')] ready True
+MODEL oss-rails-lab gateway refs [('openshift-ingress', 'rails-lab-gateway')] ready False
+POD kuadrant-operator-controller-manager-68d49b4779-wvzsj node ip-10-0-9-127.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE manager CPU 2911094n memory 231032Ki 2026-12-19T04:10:35Z
+  SIGNALS recent instance no log evidence
+ENDPOINTS openshift-operators/kuadrant-operator-wasm explicitly Ready 1 of 1 targets kuadrant-operator-controller-manager-68d49b4779-wvzsj
+ENDPOINTS redhat-ai-gateway-infra/maas-api explicitly Ready 1 of 1 targets maas-api-776d5d8998-2cmz9
+ENDPOINTS redhat-ai-gateway-infra/postgres explicitly Ready 1 of 1 targets postgres-579cfbfbb8-nhm67
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd8877znr node ip-10-0-54-23.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 10837587n memory 346332Ki 2026-12-19T04:10:48Z
+  SIGNALS recent instance no log evidence
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88ddbmx node ip-10-0-6-97.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 18716231n memory 342140Ki 2026-12-19T04:10:49Z
+  SIGNALS recent instance {}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88vmb68 node ip-10-0-83-32.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 17347082n memory 357224Ki 2026-12-19T04:10:44Z
+  SIGNALS recent instance no log evidence
+FILTER kuadrant-auth-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER kuadrant-maas-default-gateway generation 25 WASM name found True retry field present True
+FILTER kuadrant-ratelimiting-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER maas-default-gateway-authn-ssl generation 1 WASM name found False retry field present False
+FILTER maas-gateway-body-buffer-limit generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs-rails-lab generation 1 WASM name found False retry field present False
+FILTER payload-processing generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-filters generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-routes generation 2 WASM name found False retry field present False
+POLICY authpolicies.kuadrant.io maas-gateway-auth [('Accepted', 'True', 'Accepted'), ('Enforced', 'True', 'Enforced')]
+HPA maas-default-gateway-data-science-gateway-class target maas-default-gateway-data-science-gateway-class owns replica set True AbleToScale True
+HPA maas-default-gateway-openshift-default target maas-default-gateway-openshift-default owns replica set False AbleToScale False
+TLS GET /maas-api/health 200
+REVIEW node disk pressure
+Read gaps across samples 5 No cluster changes. Review names before sharing.

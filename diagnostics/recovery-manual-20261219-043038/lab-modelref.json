@@ -1,0 +1,34 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSModelRef",
+  "metadata": {
+    "name": "gpt-oss-20b",
+    "namespace": "oss-rails-lab",
+    "uid": "30a54bf2-529f-456d-83bd-a295a824ba95",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSModelRef\",\"metadata\":{\"annotations\":{\"openshift.io/description\":\"OpenAI gpt-oss-20b on vLLM with NVIDIA GPU (rails-lab tenant)\",\"openshift.io/display-name\":\"OpenAI gpt-oss-20b\"},\"name\":\"gpt-oss-20b\",\"namespace\":\"oss-rails-lab\"},\"spec\":{\"modelRef\":{\"kind\":\"LLMInferenceService\",\"name\":\"gpt-oss-20b\"},\"tenantRef\":\"rails-lab\"}}\n",
+      "openshift.io/description": "OpenAI gpt-oss-20b on vLLM with NVIDIA GPU (rails-lab tenant)",
+      "openshift.io/display-name": "OpenAI gpt-oss-20b"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/model-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRef": {
+      "kind": "LLMInferenceService",
+      "name": "gpt-oss-20b"
+    },
+    "tenantRef": "rails-lab"
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

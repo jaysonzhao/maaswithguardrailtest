@@ -1,0 +1,81 @@
+{
+  "apiVersion": "gateway.networking.k8s.io/v1",
+  "kind": "Gateway",
+  "metadata": {
+    "name": "rails-lab-gateway",
+    "namespace": "openshift-ingress",
+    "uid": "fd3901cd-d91e-458b-bffa-d759da0e7b40",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab",
+      "istio.io/rev": "openshift-gateway",
+      "kuadrant.io/gateway": "true"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"gateway.networking.k8s.io/v1\",\"kind\":\"Gateway\",\"metadata\":{\"annotations\":{},\"name\":\"rails-lab-gateway\",\"namespace\":\"openshift-ingress\"},\"spec\":{\"gatewayClassName\":\"data-science-gateway-class\",\"infrastructure\":{\"parametersRef\":{\"group\":\"\",\"kind\":\"ConfigMap\",\"name\":\"maas-gw-options\"}},\"listeners\":[{\"allowedRoutes\":{\"namespaces\":{\"from\":\"Selector\",\"selector\":{\"matchLabels\":{\"maas.opendatahub.io/gateway-access\":\"true\"}}}},\"hostname\":\"rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com\",\"name\":\"http\",\"port\":80,\"protocol\":\"HTTP\"},{\"allowedRoutes\":{\"namespaces\":{\"from\":\"Selector\",\"selector\":{\"matchLabels\":{\"maas.opendatahub.io/gateway-access\":\"true\"}}}},\"hostname\":\"rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com\",\"name\":\"https\",\"port\":443,\"protocol\":\"HTTPS\",\"tls\":{\"certificateRefs\":[{\"group\":\"\",\"kind\":\"Secret\",\"name\":\"cert-manager-ingress-cert\"}],\"mode\":\"Terminate\"}}]}}\n",
+      "opendatahub.io/managed": "false",
+      "security.opendatahub.io/authorino-tls-bootstrap": "true"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": {
+    "gatewayClassName": "data-science-gateway-class",
+    "infrastructure": {
+      "parametersRef": {
+        "group": "",
+        "kind": "ConfigMap",
+        "name": "maas-gw-options"
+      }
+    },
+    "listeners": [
+      {
+        "allowedRoutes": {
+          "namespaces": {
+            "from": "Selector",
+            "selector": {
+              "matchLabels": {
+                "maas.opendatahub.io/gateway-access-rails-lab": "true"
+              }
+            }
+          }
+        },
+        "hostname": "rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com",
+        "name": "http",
+        "port": 80,
+        "protocol": "HTTP"
+      },
+      {
+        "allowedRoutes": {
+          "namespaces": {
+            "from": "Selector",
+            "selector": {
+              "matchLabels": {
+                "maas.opendatahub.io/gateway-access-rails-lab": "true"
+              }
+            }
+          }
+        },
+        "hostname": "rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com",
+        "name": "https",
+        "port": 443,
+        "protocol": "HTTPS",
+        "tls": {
+          "certificateRefs": [
+            {
+              "group": "",
+              "kind": "Secret",
+              "name": "cert-manager-ingress-cert"
+            }
+          ],
+          "mode": "Terminate"
+        }
+      }
+    ]
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

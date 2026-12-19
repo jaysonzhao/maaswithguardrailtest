@@ -1,0 +1,276 @@
+
+===== collected =====
+2026-12-19T02:57:56Z
+exploit-iq/api-ocp-qmgmn-sandbox483-opentlc-com:6443/admin
+admin
+
+===== nodes (name, ready, pressure) =====
+ip-10-0-23-113.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+ip-10-0-28-205.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=True,PIDPressure=False
+ip-10-0-34-199.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+ip-10-0-44-166.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+ip-10-0-54-23.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+ip-10-0-6-97.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+ip-10-0-83-32.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+ip-10-0-93-162.us-east-2.compute.internal	True	MemoryPressure=False,DiskPressure=False,PIDPressure=False
+
+===== cluster operators not healthy =====
+
+===== machine config pools =====
+kata      rendered-kata-2ba9322fe8dc4083505f8ef731aa3d61      True    False   False   0     0     0     0     16d
+kata-oc   rendered-kata-oc-abac5072e9479f7545e51eb79202d516   True    False   False   0     0     0     0     16d
+master    rendered-master-45bc94874d4c359db1e53fb5b871139c    False   True    False   3     2     3     0     26d
+worker    rendered-worker-2ba9322fe8dc4083505f8ef731aa3d61    True    False   False   5     5     5     0     26d
+
+===== RHCL operator CSV =====
+rhcl-operator.v1.4.4                           Red Hat Connectivity Link                               1.4.4                        rhcl-operator.v1.4.3                           Installing
+
+===== RHCL operator pods (newest 6) =====
+kuadrant-operator-controller-manager-5fd5ff8795-j9xs4	Failed	false	0
+kuadrant-operator-controller-manager-5fd5ff8795-jhjxx	Failed	false	0
+kuadrant-operator-controller-manager-5fd5ff8795-jjjdz	Failed	false	0
+kuadrant-operator-controller-manager-5fd5ff8795-jwr45	Failed	false	0
+kuadrant-operator-controller-manager-5fd5ff8795-z9zrt	Failed	false	0
+kuadrant-operator-controller-manager-5fd5ff8795-44cvn	Running	false	81
+
+===== RHCL operator running pod state =====
+pod=kuadrant-operator-controller-manager-5fd5ff8795-44cvn
+restarts=81 state={"waiting":{"message":"back-off 5m0s restarting failed container=manager pod=kuadrant-operator-controller-manager-5fd5ff8795-44cvn_openshift-operators(1730d179-2e9c-4607-99af-a7dfff91b6c0)","reason":"CrashLoopBackOff"}} last={"terminated":{"containerID":"cri-o://b317ca0ea93af95b7cf84993822f8b66371aeb38dbacc748c65ec2addaa3a3d1","exitCode":137,"finishedAt":"2026-12-19T02:56:12Z","reason":"Error","startedAt":"2026-12-19T02:54:52Z"}}
+
+===== RHCL operator errors and warnings (previous container) =====
+
+===== RHCL operator events =====
+70m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_eaa941fa-4b01-49fb-b5b7-24f10701ba9e became leader
+68m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_e0763259-37f2-41ab-a467-56eefef9c3fe became leader
+62m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_41144757-900d-4967-92c9-cf4651a73d5e became leader
+60m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_02ab1b77-3332-4a9d-be7f-d8e278c12ca2 became leader
+54m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_08ec761b-7d9d-4f53-a80c-31b7158bdbdc became leader
+52m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_d1f9b32a-ea49-4c30-9a8f-3b29a87584aa became leader
+45m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_1f5724b7-ea13-4fe4-b9be-779a504f33b3 became leader
+44m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_5a66df02-08d9-41f1-8766-d635df8b960f became leader
+37m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_851fb6b0-9a08-4a16-848c-2dcfc2850678 became leader
+36m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_2894a910-1a15-4287-93f1-fd5e4309ba5c became leader
+29m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_6510f17d-25eb-42f7-945f-e0b52fce741f became leader
+27m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_35574aca-3919-4526-8924-3208776b82d3 became leader
+21m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_286973de-cffe-46cc-ab24-f5a0219333f6 became leader
+19m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_90105eb8-7b61-4b08-bddc-39507bb40919 became leader
+13m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_254028af-d2a9-4155-9e0b-8b319fb0be1c became leader
+11m         Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_cf85311f-f5e1-4d31-bd1b-7c6e11dfb528 became leader
+10m         Normal    Killing                pod/kuadrant-operator-controller-manager-5fd5ff8795-44cvn          Container manager failed liveness probe, will be restarted
+4m54s       Normal    Pulled                 pod/kuadrant-operator-controller-manager-5fd5ff8795-44cvn          Container image "registry.redhat.io/rhcl-1/rhcl-rhel9-operator@sha256:5808e2d5cc807d07860b82f31db41fa78b3fe73eb1e5a2b19520cc274594346e" already present on machine and can be accessed by the pod
+4m38s       Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_0b36094b-4122-4144-a423-c4d80b5d48f4 became leader
+4m21s       Warning   ProbeError             pod/kuadrant-operator-controller-manager-5fd5ff8795-44cvn          Readiness probe error: Get "http://10.128.2.77:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)...
+4m          Normal    InstallWaiting         clusterserviceversion/rhcl-operator.v1.4.4                         installing: waiting for deployment kuadrant-operator-controller-manager to become ready: deployment "kuadrant-operator-controller-manager" not available: Deployment does not have minimum availability.
+4m          Normal    NeedsReinstall         clusterserviceversion/rhcl-operator.v1.4.4                         installing: waiting for deployment kuadrant-operator-controller-manager to become ready: deployment "kuadrant-operator-controller-manager" not available: Deployment does not have minimum availability.
+2m59s       Normal    LeaderElection         lease/f139389e.kuadrant.io                                         kuadrant-operator-controller-manager-5fd5ff8795-44cvn_1bd09183-c18d-42a8-a4bc-1f9e3fdfb476 became leader
+2m23s       Warning   ComponentUnhealthy     clusterserviceversion/rhcl-operator.v1.4.4                         installing: waiting for deployment kuadrant-operator-controller-manager to become ready: deployment "kuadrant-operator-controller-manager" not available: Deployment does not have minimum availability.
+37s         Warning   BackOff                pod/kuadrant-operator-controller-manager-5fd5ff8795-44cvn          Back-off restarting failed container manager in pod kuadrant-operator-controller-manager-5fd5ff8795-44cvn_openshift-operators(1730d179-2e9c-4607-99af-a7dfff91b6c0)
+
+===== wasm service endpoints =====
+10.128.2.77 ready=false pod=kuadrant-operator-controller-manager-5fd5ff8795-44cvn
+
+===== maas gateway envoy pods =====
+maas-default-gateway-data-science-gateway-class-688556fd8825xpz	Running	true	0
+maas-default-gateway-data-science-gateway-class-688556fd887sss7	Failed	false	0
+maas-default-gateway-data-science-gateway-class-688556fd88rdjnx	Running	true	0
+maas-default-gateway-data-science-gateway-class-688556fd88tpxlc	Failed	false	0
+maas-default-gateway-data-science-gateway-class-688556fd88tv9kj	Failed	false	0
+
+===== envoy wasm errors =====
+-- maas-default-gateway-data-science-gateway-class-688556fd8825xpz
+[2026-12-19T02:57:19.826Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "3db3447f-a1b2-4809-9c52-ac8a0912b049" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:20.032Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "703b9ae3-183d-4c92-bd50-29fff095d530" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:20.218Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "b802d0ff-22fe-4784-9983-e3cb3cbba397" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:20.376Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "3799c100-18be-4eb3-8609-dea839c33e94" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:20.692Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "66a3dd53-6506-4558-ac6f-17ddf3d46e49" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:21.058Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "caa8b56d-5a8f-4bba-a9d5-2af2de15794b" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:21.231Z] "GET /maas-api/v1/subscriptions HTTP/1.1" 503 - wasm_fail_stream - "-" 0 0 0 - "10.130.0.20" "Go-http-client/1.1" "85fe44a6-1358-4a37-8eea-4ab7e4c7e317" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.130.0.20:43734 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:37.878Z] "GET /maas-api/health HTTP/2" 503 - wasm_fail_stream - "-" 0 0 1 - "10.129.0.62" "curl/8.7.1" "745c81cf-abb8-4f83-82ea-0e7653ec215b" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.129.0.62:41480 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.4
+[2026-12-19T02:57:38.773Z] "GET /maas-api/v1/tenants HTTP/2" 503 - wasm_fail_stream - "-" 0 0 0 - "10.129.0.62" "curl/8.7.1" "65b41b13-7b50-4133-89eb-c5cb7700d2de" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.129.0.62:41492 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:39.564Z] "GET /maas-api/v1/subscriptions HTTP/2" 503 - wasm_fail_stream - "-" 0 0 0 - "10.129.0.62" "curl/8.7.1" "af9ba7a1-35e9-455a-8864-ac62c00c4be4" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8443||maas-api.redhat-ai-gateway-infra.svc.cluster.local - 10.130.0.92:443 10.129.0.62:41494 maas.apps.ocp.qmgmn.sandbox483.opentlc.com redhat-ai-gateway-infra.maas-api-route.3
+[2026-12-19T02:57:40.331Z] "GET /llm/gpt-oss-20b/v1/models HTTP/2" 503 - wasm_fail_stream - "-" 0 0 1 - "10.129.0.62" "curl/8.7.1" "2d7e2e8d-f069-4ae9-9e14-8b2dd06b8e30" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" outbound|8000||gpt-oss-20b-kserve-workload-svc.llm.svc.cluster.local - 10.130.0.92:443 10.129.0.62:41502 maas.apps.ocp.qmgmn.sandbox483.opentlc.com v1-catch-all-path
+[2026-12-19T02:57:41.136Z] "GET / HTTP/2" 503 - wasm_fail_stream - "-" 0 0 1 - "10.129.0.62" "curl/8.7.1" "a1013a2d-24ef-49dd-82e7-b61066dc750c" "maas.apps.ocp.qmgmn.sandbox483.opentlc.com" "-" - - 10.130.0.92:443 10.129.0.62:60218 maas.apps.ocp.qmgmn.sandbox483.opentlc.com -
+-- maas-default-gateway-data-science-gateway-class-688556fd88rdjnx
+2026-12-19T02:57:34.745389Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:615	Plugin kuadrant-wasm-shim failed to load	thread=8
+2026-12-19T02:57:34.745393Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=8
+2026-12-19T02:57:35.004422Z	warning	envoy config external/envoy/source/extensions/common/wasm/remote_async_datasource.h:52	Retry limit exceeded for fetching data from remote data source.	thread=8
+2026-12-19T02:57:35.004457Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:615	Plugin kuadrant-wasm-shim failed to load	thread=8
+2026-12-19T02:57:35.004467Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=8
+2026-12-19T02:57:35.588834Z	warning	envoy config external/envoy/source/extensions/common/wasm/remote_async_datasource.h:52	Retry limit exceeded for fetching data from remote data source.	thread=8
+2026-12-19T02:57:35.588872Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:615	Plugin kuadrant-wasm-shim failed to load	thread=8
+2026-12-19T02:57:35.588882Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=8
+2026-12-19T02:57:35.596256Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=18
+2026-12-19T02:57:35.596302Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=18
+2026-12-19T02:57:35.596917Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=19
+2026-12-19T02:57:35.596963Z	critical	envoy wasm external/envoy/source/extensions/common/wasm/wasm.cc:465	Plugin configured to fail closed failed to load	thread=19
+
+===== envoy wasm counters =====
+-- maas-default-gateway-data-science-gateway-class-688556fd8825xpz
+wasm.remote_load_cache_entries: 1
+wasm.remote_load_cache_hits: 0
+wasm.remote_load_cache_misses: 2
+wasm.remote_load_cache_negative_hits: 1
+wasm.remote_load_fetch_failures: 2
+wasm.remote_load_fetch_successes: 0
+-- maas-default-gateway-data-science-gateway-class-688556fd88rdjnx
+wasm.remote_load_cache_entries: 1
+wasm.remote_load_cache_hits: 0
+wasm.remote_load_cache_misses: 2
+wasm.remote_load_cache_negative_hits: 1
+wasm.remote_load_fetch_failures: 2
+wasm.remote_load_fetch_successes: 0
+
+===== gateway probes =====
+/maas-api/health -> HTTP/2 503
+/maas-api/v1/tenants -> HTTP/2 503
+/maas-api/v1/subscriptions -> HTTP/2 503
+/llm/gpt-oss-20b/v1/models -> HTTP/2 503
+/ -> HTTP/2 503
+
+===== maas-api pods =====
+maas-api-776d5d8998-2cmz9	Running	true	5	Error
+maas-api-776d5d8998-lrvps	Failed	false	1	ContainerStatusUnknown
+maas-api-c968b5769-kfr44	Failed	false	14	ContainerStatusUnknown
+maas-api-key-cleanup-29957190-cdnwl	Succeeded	false	0	-
+maas-api-key-cleanup-29957205-cfzkc	Succeeded	false	0	-
+maas-api-key-cleanup-29957220-gg7vd	Succeeded	false	0	-
+maas-api-rails-lab-56768d9cf5-pr5tf	Running	true	5	Error
+
+===== maas-api errors (running pods) =====
+-- maas-api-776d5d8998-2cmz9 current
+-- maas-api-776d5d8998-2cmz9 previous
+error: failed to initialize token store: failed to connect to writable PostgreSQL: failed to connect to `user=maas database=maas`: 172.30.89.145:5432 (postgres.redhat-ai-gateway-infra.svc): dial error: dial tcp 172.30.89.145:5432: connect: connection refused
+-- maas-api-rails-lab-56768d9cf5-pr5tf current
+-- maas-api-rails-lab-56768d9cf5-pr5tf previous
+error: failed to initialize token store: failed to connect to writable PostgreSQL: failed to connect to `user=maas database=maas`: 172.30.89.145:5432 (postgres.redhat-ai-gateway-infra.svc): dial error: dial tcp 172.30.89.145:5432: connect: connection refused
+
+===== maas-api pods with no logs =====
+-- maas-api-776d5d8998-lrvps phase=Failed
+Error from server (BadRequest): previous terminated container "maas-api" in pod "maas-api-776d5d8998-lrvps" not found
+-- maas-api-c968b5769-kfr44 phase=Failed
+Error from server (BadRequest): previous terminated container "maas-api" in pod "maas-api-c968b5769-kfr44" not found
+-- maas-api-key-cleanup-29957190-cdnwl phase=Succeeded
+Error from server (BadRequest): previous terminated container "cleanup" in pod "maas-api-key-cleanup-29957190-cdnwl" not found
+-- maas-api-key-cleanup-29957205-cfzkc phase=Succeeded
+Error from server (BadRequest): previous terminated container "cleanup" in pod "maas-api-key-cleanup-29957205-cfzkc" not found
+-- maas-api-key-cleanup-29957220-gg7vd phase=Succeeded
+Error from server (BadRequest): previous terminated container "cleanup" in pod "maas-api-key-cleanup-29957220-gg7vd" not found
+
+===== maas-controller pods and errors =====
+maas-controller-8689fcfc6c-v94xt	Running	true	6
+-- maas-controller-8689fcfc6c-v94xt
+2026/12/19 02:57:38 http: TLS handshake error from 10.130.0.71:39478: client sent an HTTP request to an HTTPS server
+2026/12/19 02:57:40 http: TLS handshake error from 10.129.0.59:58222: client sent an HTTP request to an HTTPS server
+2026/12/19 02:57:43 http: TLS handshake error from 10.128.2.17:54638: client sent an HTTP request to an HTTPS server
+2026/12/19 02:58:08 http: TLS handshake error from 10.130.0.71:42880: client sent an HTTP request to an HTTPS server
+2026/12/19 02:58:10 http: TLS handshake error from 10.129.0.59:45484: client sent an HTTP request to an HTTPS server
+2026/12/19 02:58:13 http: TLS handshake error from 10.128.2.17:55270: client sent an HTTP request to an HTTPS server
+2026/12/19 02:58:38 http: TLS handshake error from 10.130.0.71:38894: client sent an HTTP request to an HTTPS server
+2026/12/19 02:58:40 http: TLS handshake error from 10.129.0.59:39250: client sent an HTTP request to an HTTPS server
+2026/12/19 02:58:43 http: TLS handshake error from 10.128.2.17:39652: client sent an HTTP request to an HTTPS server
+2026/12/19 02:59:08 http: TLS handshake error from 10.130.0.71:50918: client sent an HTTP request to an HTTPS server
+2026/12/19 02:59:10 http: TLS handshake error from 10.129.0.59:34394: client sent an HTTP request to an HTTPS server
+2026/12/19 02:59:13 http: TLS handshake error from 10.128.2.17:57344: client sent an HTTP request to an HTTPS server
+
+===== rhods-dashboard pods and errors =====
+rhods-dashboard-558c8f96f9-qp7cn	Running	core-bff=true/2 kube-rbac-proxy=true/2 rhods-dashboard=true/2
+rhods-dashboard-558c8f96f9-s6zbl	Running	core-bff=true/1 kube-rbac-proxy=true/1 rhods-dashboard=true/1
+rhods-dashboard-558c8f96f9-sl9vp	Failed	core-bff=false/1 kube-rbac-proxy=false/1 rhods-dashboard=false/0
+-- rhods-dashboard-558c8f96f9-qp7cn
+{"level":30,"time":1797649039677,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2d7","res":{"statusCode":503},"responseTime":23.185739999637008,"msg":"request completed"}
+{"level":30,"time":1797649039684,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2d8","res":{"statusCode":503},"responseTime":20.06935300026089,"msg":"request completed"}
+{"level":30,"time":1797649100162,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2dz","res":{"statusCode":503},"responseTime":18.74554800055921,"msg":"request completed"}
+{"level":30,"time":1797649101206,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2dy","res":{"statusCode":503},"responseTime":1064.686842000112,"msg":"request completed"}
+{"level":30,"time":1797649131279,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2eh","res":{"statusCode":503},"responseTime":92.41684999968857,"msg":"request completed"}
+{"level":30,"time":1797649131503,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2ek","req":{"method":"GET","url":"/api/quickstarts","host":"rh-ai.apps.ocp.qmgmn.sandbox483.opentlc.com","remoteAddress":"127.0.0.1","remotePort":36936},"msg":"incoming request"}
+{"level":30,"time":1797649131505,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2ek","res":{"statusCode":200},"responseTime":2.2423209995031357,"msg":"request completed"}
+{"level":30,"time":1797649132606,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2ef","res":{"statusCode":503},"responseTime":1443.3900700006634,"msg":"request completed"}
+{"level":30,"time":1797649133697,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2en","res":{"statusCode":503},"responseTime":4.39954200014472,"msg":"request completed"}
+{"level":30,"time":1797649144498,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2er","res":{"statusCode":503},"responseTime":23.395204000175,"msg":"request completed"}
+{"level":30,"time":1797649145999,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-qp7cn","reqId":"req-2es","res":{"statusCode":503},"responseTime":1521.0897780004889,"msg":"request completed"}
+time=2026-12-19T01:32:25.705Z level=WARN msg="failed to re-read cluster TLS profile; keeping current configuration" error="transient error reading APIServer 'cluster' TLS profile: Get \"https://172.30.0.1:443/apis/config.openshift.io/v1/apiservers/cluster\": context deadline exceeded"
+-- rhods-dashboard-558c8f96f9-s6zbl
+{"level":30,"time":1797648895444,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-228","res":{"statusCode":200},"responseTime":0.2915030000731349,"msg":"request completed"}
+{"level":30,"time":1797648919782,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-22f","res":{"statusCode":503},"responseTime":150.7475479999557,"msg":"request completed"}
+{"level":30,"time":1797648980223,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-235","res":{"statusCode":503},"responseTime":4.463919000700116,"msg":"request completed"}
+{"level":30,"time":1797649041233,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-23p","res":{"statusCode":503},"responseTime":1569.570450999774,"msg":"request completed"}
+{"level":30,"time":1797649100236,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-24b","res":{"statusCode":503},"responseTime":94.41267300024629,"msg":"request completed"}
+{"level":30,"time":1797649131207,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-24o","res":{"statusCode":503},"responseTime":23.0782549995929,"msg":"request completed"}
+{"level":30,"time":1797649163718,"pid":1,"hostname":"rhods-dashboard-558c8f96f9-s6zbl","reqId":"req-253","res":{"statusCode":503},"responseTime":26.967397999949753,"msg":"request completed"}
+time=2026-12-19T01:32:51.563Z level=WARN msg="failed to re-read cluster TLS profile; keeping current configuration" error="transient error reading APIServer 'cluster' TLS profile: Get \"https://172.30.0.1:443/apis/config.openshift.io/v1/apiservers/cluster\": context deadline exceeded"
+
+===== authorino and limitador errors =====
+-- authorino-78b864f65f-bxpwv
+{"level":"error","ts":"2026-12-19T01:19:01Z","logger":"authorino.controller-runtime.manager.controller.authconfig.statusupdater","msg":"failed to update the resource","authconfig":{"name":"a6e0f04517a94328f361b09f7907223c47e33b571acce705223f37e57e05f336","namespace":"kuadrant-system"},"error":"Operation cannot be fulfilled on authconfigs.authorino.kuadrant.io \"a6e0f04517a94328f361b09f7907223c47e33b571acce705223f37e57e05f336\": the object has been modified; please apply your changes to the latest version and try again","stacktrace":"github.com/kuadrant/authorino/controllers.(*AuthConfigStatusUpdater).updateAuthConfigStatus\n\t/usr/src/authorino/controllers/auth_config_status_updater.go:162\ngithub.com/kuadrant/authorino/controllers.(*AuthConfigStatusUpdater).Reconcile\n\t/usr/src/authorino/controllers/auth_config_status_updater.go:81\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/cachi2/output/deps/gomod/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.3/pkg/internal/controller/controller.go:119\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/cachi2/output/deps/gomod/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.3/pkg/internal/controller/controller.go:316\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/cachi2/output/deps/gomod/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.3/pkg/internal/controller/controller.go:266\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/cachi2/output/deps/gomod/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.3/pkg/internal/controller/controller.go:227"}
+-- limitador-limitador-694557d996-57gqt
+
+===== kuadrant policies =====
+openshift-ingress	maas-gateway-auth	Gateway/maas-default-gateway	Accepted=True,Enforced=True
+openshift-ingress	rails-lab-gateway-maas-auth	Gateway/rails-lab-gateway	Accepted=True,Enforced=True
+llm	maas-trlp-gpt-oss-20b	HTTPRoute/gpt-oss-20b-kserve-route	Accepted=True,Enforced=True
+ng-maas-privacy	maas-trlp-guard-privacy	HTTPRoute/external-model-guard-privacy-4d27d45601a8	Accepted=True,Enforced=True
+ng-maas-ticket	maas-trlp-guard-ticket	HTTPRoute/external-model-guard-ticket-1d9a8d2deaa6	Accepted=True,Enforced=True
+openshift-ingress	gateway-default-deny	Gateway/maas-default-gateway	Accepted=True,Enforced=False
+openshift-ingress	gateway-default-deny-rails-lab	Gateway/rails-lab-gateway	Accepted=True,Enforced=True
+
+===== recent warning events cluster-wide (last 60) =====
+openshift-ingress                                  6m3s        Warning   FailedGetResourceMetric                      horizontalpodautoscaler/maas-default-gateway-data-science-gateway-class          failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+openshift-ingress                                  6m3s        Warning   FailedComputeMetricsReplicas                 horizontalpodautoscaler/maas-default-gateway-data-science-gateway-class          invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+openshift-operators                                5m58s       Warning   ProbeError                                   pod/kuadrant-operator-controller-manager-5fd5ff8795-44cvn                        Readiness probe error: Get "http://10.128.2.77:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)...
+openshift-gatekeeper-system                        4m43s       Warning   ProbeError                                   pod/gatekeeper-audit-5885f9b8c7-hfr4p                                            Readiness probe error: HTTP probe failed with statuscode: 500...
+default                                            4m20s       Warning   FreeDiskSpaceFailed                          node/ip-10-0-28-205.us-east-2.compute.internal                                   Insufficient free disk space on the node's image filesystem (85% of 99.4 GiB used). Failed to free sufficient space by deleting unused images (freed 0 bytes). Investigate disk usage, as it could be used by active images, logs, volumes, or other data.
+default                                            4m19s       Warning   ImageGCFailed                                node/ip-10-0-44-166.us-east-2.compute.internal                                   Insufficient free disk space on the node's image filesystem (85% of 99.4 GiB used). Failed to free sufficient space by deleting unused images (freed 203240795 bytes). Investigate disk usage, as it could be used by active images, logs, volumes, or other data.
+default                                            4m19s       Warning   FreeDiskSpaceFailed                          node/ip-10-0-44-166.us-east-2.compute.internal                                   Insufficient free disk space on the node's image filesystem (85% of 99.4 GiB used). Failed to free sufficient space by deleting unused images (freed 203240795 bytes). Investigate disk usage, as it could be used by active images, logs, volumes, or other data.
+openshift-operators                                4m          Warning   ComponentUnhealthy                           clusterserviceversion/rhcl-operator.v1.4.4                                       installing: waiting for deployment kuadrant-operator-controller-manager to become ready: deployment "kuadrant-operator-controller-manager" not available: Deployment does not have minimum availability.
+ai-sandbox-model2                                  3m21s       Warning   BackOff                                      pod/agent-chat-37844                                                             Back-off restarting failed container agent in pod agent-chat-37844_ai-sandbox-model2(edecc1dd-632a-443d-8238-25c62f380945)
+ai-sandbox-model2                                  3m9s        Warning   BackOff                                      pod/agent-chat-36744                                                             Back-off restarting failed container agent in pod agent-chat-36744_ai-sandbox-model2(1c3be841-0451-4ba9-bcb1-f7e606a4e619)
+ai-sandbox-model2                                  3m8s        Warning   BackOff                                      pod/agent-chat-35897                                                             Back-off restarting failed container agent in pod agent-chat-35897_ai-sandbox-model2(8d3a94a1-e21d-458a-a692-f804e839401e)
+openshift-gatekeeper-system                        3m8s        Warning   FailedAdmission                              secret/pipeline-dockercfg-4lrrt                                                  Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=pipeline-dockercfg-4lrrt, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-sandboxed-containers-operator            3m8s        Warning   BackOff                                      pod/controller-manager-74d8648857-vsl6b                                          Back-off restarting failed container manager in pod controller-manager-74d8648857-vsl6b_openshift-sandboxed-containers-operator(8a0af188-4239-44e3-bf75-f4ab6b91069f)
+openshift-multus                                   2m29s       Warning   FailedDaemonPod                              daemonset/network-metrics-daemon                                                 Found failed daemon pod openshift-multus/network-metrics-daemon-7499z on node ip-10-0-28-205.us-east-2.compute.internal, will try to kill it
+openshift-network-diagnostics                      2m29s       Warning   FailedDaemonPod                              daemonset/network-check-target                                                   Found failed daemon pod openshift-network-diagnostics/network-check-target-t4kvq on node ip-10-0-28-205.us-east-2.compute.internal, will try to kill it
+openshift-nfd                                      2m29s       Warning   FailedDaemonPod                              daemonset/nfd-worker                                                             Found failed daemon pod openshift-nfd/nfd-worker-kb578 on node ip-10-0-28-205.us-east-2.compute.internal, will try to kill it
+openshift-insights                                 2m29s       Warning   FailedDaemonPod                              daemonset/insights-runtime-extractor                                             Found failed daemon pod openshift-insights/insights-runtime-extractor-zb449 on node ip-10-0-28-205.us-east-2.compute.internal, will try to kill it
+stackrox                                           2m29s       Warning   FailedDaemonPod                              daemonset/collector                                                              Found failed daemon pod stackrox/collector-p42tc on node ip-10-0-28-205.us-east-2.compute.internal, will try to kill it
+openshift-network-operator                         2m29s       Warning   FailedDaemonPod                              daemonset/iptables-alerter                                                       Found failed daemon pod openshift-network-operator/iptables-alerter-4hjps on node ip-10-0-28-205.us-east-2.compute.internal, will try to kill it
+openshift-nfd                                      2m23s       Warning   Evicted                                      pod/nfd-worker-x2z84                                                             The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 15090156Ki.
+default                                            2m23s       Warning   EvictionThresholdMet                         node/ip-10-0-28-205.us-east-2.compute.internal                                   Attempting to reclaim ephemeral-storage
+openshift-pipelines                                2m20s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-m6ddz                                     The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 14629904Ki. Container webhook was using 4Mi, request is 0, has larger consumption of ephemeral-storage.
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-qhhcz                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-9hxsj                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-cnq64                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-56n49                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-d6p4c                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-rvmhr                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m18s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-nttxz                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m17s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-msb6n                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m17s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-wr62w                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m17s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-56n49                                     The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 14122496Ki.
+openshift-pipelines                                2m17s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-br4dq                                     The node had condition: [DiskPressure].
+openshift-pipelines                                2m17s       Warning   Evicted                                      pod/tekton-pipelines-webhook-c4d5cbf94-hrkv8                                     The node had condition: [DiskPressure].
+openshift-ingress                                  2m15s       Warning   Evicted                                      pod/maas-default-gateway-data-science-gateway-class-688556fd887sss7              The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 14322612Ki. Container istio-proxy was using 16Ki, request is 0, has larger consumption of ephemeral-storage.
+ai-sandbox-model2                                  2m15s       Warning   BackOff                                      pod/agent-chat-39252                                                             Back-off restarting failed container agent in pod agent-chat-39252_ai-sandbox-model2(a6ec0289-8bd6-4f62-95e3-85bd9c8bc36d)
+openshift-operators                                2m14s       Warning   BackOff                                      pod/kuadrant-operator-controller-manager-5fd5ff8795-44cvn                        Back-off restarting failed container manager in pod kuadrant-operator-controller-manager-5fd5ff8795-44cvn_openshift-operators(1730d179-2e9c-4607-99af-a7dfff91b6c0)
+openshift-insights                                 2m12s       Warning   Evicted                                      pod/insights-runtime-extractor-mgt45                                             The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 13561328Ki. Container kube-rbac-proxy was using 4Ki, request is 0, has larger consumption of ephemeral-storage. Container exporter was using 4Ki, request is 0, has larger consumption of ephemeral-storage.
+openshift-multus                                   2m10s       Warning   Evicted                                      pod/network-metrics-daemon-96tdj                                                 The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 13206100Ki. Container kube-rbac-proxy was using 4Ki, request is 0, has larger consumption of ephemeral-storage. Container network-metrics-daemon was using 48Ki, request is 0, has larger consumption of ephemeral-storage.
+openshift-ingress                                  2m10s       Warning   Unhealthy                                    pod/maas-default-gateway-data-science-gateway-class-688556fd88rdjnx              Startup probe failed: Get "http://10.128.2.36:15021/healthz/ready": dial tcp 10.128.2.36:15021: connect: connection refused
+openshift-ingress                                  2m10s       Warning   ProbeError                                   pod/maas-default-gateway-data-science-gateway-class-688556fd88rdjnx              Startup probe error: Get "http://10.128.2.36:15021/healthz/ready": dial tcp 10.128.2.36:15021: connect: connection refused...
+openshift-network-operator                         2m7s        Warning   Evicted                                      pod/iptables-alerter-55ds5                                                       The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 12567880Ki. Container iptables-alerter was using 4Ki, request is 0, has larger consumption of ephemeral-storage.
+stackrox                                           2m5s        Warning   Evicted                                      pod/collector-dw94b                                                              The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 13378812Ki. Container collector was using 8Ki, request is 0, has larger consumption of ephemeral-storage.
+openshift-ingress                                  2m5s        Warning   FailedGetScale                               horizontalpodautoscaler/maas-default-gateway-openshift-default                   deployments.apps "maas-default-gateway-openshift-default" not found
+openshift-network-diagnostics                      2m1s        Warning   Evicted                                      pod/network-check-target-rwnx2                                                   The node was low on resource: ephemeral-storage. Threshold quantity: 16015370671, available: 13638992Ki. Container network-check-target-container was using 4Ki, request is 0, has larger consumption of ephemeral-storage.
+ai-sandbox-model2                                  101s        Warning   BackOff                                      pod/agent-chat-37043                                                             Back-off restarting failed container agent in pod agent-chat-37043_ai-sandbox-model2(abe825b0-2dfa-4717-9cfc-69fa3cda6f38)
+ai-sandbox-model2                                  97s         Warning   BackOff                                      pod/agent-chat-26187                                                             Back-off restarting failed container agent in pod agent-chat-26187_ai-sandbox-model2(7fec2f9a-767c-4176-8e05-405cb947e5cf)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/ops-agent-ocp-standard-dockercfg-kgk7l                                    Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: ai-sandbox-model1, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=ops-agent-ocp-standard-dockercfg-kgk7l, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/deployer-dockercfg-s8p9g                                                  Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: ai-sandbox-model1, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=deployer-dockercfg-s8p9g, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/pipeline-dockercfg-4lrrt                                                  Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=pipeline-dockercfg-4lrrt, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/pipeline-dockercfg-wg2rd                                                  Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: ai-sandbox-model1, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=pipeline-dockercfg-wg2rd, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/deployer-dockercfg-8gbr7                                                  Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=deployer-dockercfg-8gbr7, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/default-dockercfg-s8qdm                                                   Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=default-dockercfg-s8qdm, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/default-dockercfg-2cwmn                                                   Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: ai-sandbox-model1, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=default-dockercfg-2cwmn, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/builder-dockercfg-zfbgz                                                   Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=builder-dockercfg-zfbgz, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/builder-dockercfg-6drgt                                                   Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: ai-sandbox-model1, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=builder-dockercfg-6drgt, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/ops-agent-ocp-standard-dockercfg-glzqd                                    Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=ops-agent-ocp-standard-dockercfg-glzqd, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/ops-agent-ocp-privilege-dockercfg-ws5h9                                   Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: ai-sandbox-model1, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=ops-agent-ocp-privilege-dockercfg-ws5h9, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+openshift-gatekeeper-system                        39s         Warning   FailedAdmission                              secret/ops-agent-ocp-privilege-dockercfg-qf58s                                   Admission webhook "validation.gatekeeper.sh" denied request, Resource Namespace: agent-security, Constraint: block-secret-create-by-sa, Message: Secret update by ServiceAccount is not allowed (name=ops-agent-ocp-privilege-dockercfg-qf58s, user=system:serviceaccount:openshift-infra:serviceaccount-pull-secrets-controller)
+ocshowroom                                         10s         Warning   BackOff                                      pod/openclaw-5d8cc646f7-rk5m7                                                    Back-off restarting failed container gateway in pod openclaw-5d8cc646f7-rk5m7_ocshowroom(ff20c9e7-a541-43ef-bbf5-6260af441a2c)

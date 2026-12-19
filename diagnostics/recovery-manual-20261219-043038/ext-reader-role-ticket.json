@@ -1,0 +1,38 @@
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "Role",
+  "metadata": {
+    "name": "guardrail-lab-reader",
+    "namespace": "ng-maas-ticket",
+    "uid": "c23a9ead-53c4-4ab0-97bf-2b5c56e8b05d",
+    "labels": {
+      "app.kubernetes.io/managed-by": "guardrail-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"rbac.authorization.k8s.io/v1\",\"kind\":\"Role\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/managed-by\":\"guardrail-lab\"},\"name\":\"guardrail-lab-reader\",\"namespace\":\"ng-maas-ticket\"},\"rules\":[{\"apiGroups\":[\"maas.opendatahub.io\"],\"resourceNames\":[\"guard-ticket\"],\"resources\":[\"maasmodelrefs\"],\"verbs\":[\"get\"]}]}\n"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": null,
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": [
+    {
+      "apiGroups": [
+        "maas.opendatahub.io"
+      ],
+      "resourceNames": [
+        "guard-ticket"
+      ],
+      "resources": [
+        "maasmodelrefs"
+      ],
+      "verbs": [
+        "get"
+      ]
+    }
+  ],
+  "automountServiceAccountToken": null
+}

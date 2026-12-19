@@ -1,0 +1,38 @@
+{
+  "apiVersion": "route.openshift.io/v1",
+  "kind": "Route",
+  "metadata": {
+    "name": "rails-lab-gateway",
+    "namespace": "openshift-ingress",
+    "uid": "5f0a3a04-2b81-4117-a38e-359aa94eb064",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"route.openshift.io/v1\",\"kind\":\"Route\",\"metadata\":{\"annotations\":{},\"name\":\"rails-lab-gateway\",\"namespace\":\"openshift-ingress\"},\"spec\":{\"host\":\"rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com\",\"port\":{\"targetPort\":443},\"tls\":{\"termination\":\"passthrough\"},\"to\":{\"kind\":\"Service\",\"name\":\"rails-lab-gateway-data-science-gateway-class\",\"weight\":100},\"wildcardPolicy\":\"None\"}}\n"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": {
+    "host": "rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com",
+    "port": {
+      "targetPort": 443
+    },
+    "tls": {
+      "termination": "passthrough"
+    },
+    "to": {
+      "kind": "Service",
+      "name": "rails-lab-gateway-data-science-gateway-class",
+      "weight": 100
+    },
+    "wildcardPolicy": "None"
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

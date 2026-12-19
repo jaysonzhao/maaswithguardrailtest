@@ -1,0 +1,25 @@
+{
+  "apiVersion": "user.openshift.io/v1",
+  "kind": "Group",
+  "metadata": {
+    "name": "oss-preview-pii-227ec807-56c0-4727-819a-dd7fcc832fd6",
+    "namespace": null,
+    "uid": "30af67f7-75ee-4b45-bf16-48ed2e6c7817",
+    "labels": {
+      "app.kubernetes.io/managed-by": "oss-dashboard-preview",
+      "demo.openshift.ai/mode": "preview",
+      "demo.openshift.ai/tenant-uid": "227ec807-56c0-4727-819a-dd7fcc832fd6"
+    },
+    "annotations": {
+      "openshift.io/description": "Dashboard preview only. No guardrails here. Run enforcement tests on rails-lab."
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": null,
+  "users": [],
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

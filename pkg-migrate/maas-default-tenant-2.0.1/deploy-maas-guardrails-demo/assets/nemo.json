@@ -1,0 +1,35 @@
+{
+  "apiVersion": "trustyai.opendatahub.io/v1alpha1",
+  "kind": "NemoGuardrails",
+  "metadata": {
+    "name": "oss-nemo",
+    "namespace": "models-as-a-service",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "models-as-a-service"
+    },
+    "annotations": {
+      "security.opendatahub.io/enable-auth": "true"
+    }
+  },
+  "spec": {
+    "aiGatewayMode": true,
+    "exposeRoute": false,
+    "replicas": 1,
+    "nemoConfigs": [
+      {
+        "name": "default-pii",
+        "configMaps": [
+          "trustyai-service-operator-nemo-guardrails-default-pii"
+        ]
+      },
+      {
+        "name": "default-injection",
+        "configMaps": [
+          "trustyai-service-operator-nemo-guardrails-default-injection"
+        ],
+        "default": true
+      }
+    ]
+  }
+}

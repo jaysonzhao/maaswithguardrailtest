@@ -1,0 +1,100 @@
+{
+    "apiVersion": "operators.coreos.com/v1alpha1",
+    "kind": "Subscription",
+    "metadata": {
+        "annotations": {
+            "argocd.argoproj.io/tracking-id": "maas-prereqs:operators.coreos.com/Subscription:openshift-operators/rhcl-operator",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"operators.coreos.com/v1alpha1\",\"kind\":\"Subscription\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"maas-prereqs:operators.coreos.com/Subscription:openshift-operators/rhcl-operator\"},\"name\":\"rhcl-operator\",\"namespace\":\"openshift-operators\"},\"spec\":{\"channel\":\"stable\",\"installPlanApproval\":\"Automatic\",\"name\":\"rhcl-operator\",\"source\":\"redhat-operators\",\"sourceNamespace\":\"openshift-marketplace\"}}\n"
+        },
+        "creationTimestamp": "2026-11-23T02:36:23Z",
+        "generation": 2,
+        "labels": {
+            "operators.coreos.com/rhcl-operator.openshift-operators": ""
+        },
+        "name": "rhcl-operator",
+        "namespace": "openshift-operators",
+        "resourceVersion": "57564170",
+        "uid": "e8b5e190-ce23-490e-815c-8385f809bda3"
+    },
+    "spec": {
+        "channel": "stable",
+        "installPlanApproval": "Automatic",
+        "name": "rhcl-operator",
+        "source": "redhat-operators",
+        "sourceNamespace": "openshift-marketplace"
+    },
+    "status": {
+        "catalogHealth": [
+            {
+                "catalogSourceRef": {
+                    "apiVersion": "operators.coreos.com/v1alpha1",
+                    "kind": "CatalogSource",
+                    "name": "certified-operators",
+                    "namespace": "openshift-marketplace",
+                    "resourceVersion": "48483",
+                    "uid": "7e099fb3-b491-4877-b1b2-5e260dd46e10"
+                },
+                "healthy": true,
+                "lastUpdated": "2026-11-23T02:36:29Z"
+            },
+            {
+                "catalogSourceRef": {
+                    "apiVersion": "operators.coreos.com/v1alpha1",
+                    "kind": "CatalogSource",
+                    "name": "community-operators",
+                    "namespace": "openshift-marketplace",
+                    "resourceVersion": "48488",
+                    "uid": "b627383e-3bfa-4a64-a8e2-2d0f52a79c25"
+                },
+                "healthy": true,
+                "lastUpdated": "2026-11-23T02:36:29Z"
+            },
+            {
+                "catalogSourceRef": {
+                    "apiVersion": "operators.coreos.com/v1alpha1",
+                    "kind": "CatalogSource",
+                    "name": "redhat-operators",
+                    "namespace": "openshift-marketplace",
+                    "resourceVersion": "48492",
+                    "uid": "f06c10dc-8b0b-461f-9dc2-caa1715affae"
+                },
+                "healthy": true,
+                "lastUpdated": "2026-11-23T02:36:29Z"
+            }
+        ],
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-23T02:36:32Z",
+                "message": "all available catalogsources are healthy",
+                "reason": "AllCatalogSourcesHealthy",
+                "status": "False",
+                "type": "CatalogSourcesUnhealthy"
+            },
+            {
+                "lastTransitionTime": "2026-12-05T09:35:47Z",
+                "reason": "ReferencedInstallPlanNotFound",
+                "status": "True",
+                "type": "InstallPlanMissing"
+            }
+        ],
+        "currentCSV": "rhcl-operator.v1.4.4",
+        "installPlanGeneration": 1,
+        "installPlanRef": {
+            "apiVersion": "operators.coreos.com/v1alpha1",
+            "kind": "InstallPlan",
+            "name": "install-xb7qv",
+            "namespace": "openshift-operators",
+            "resourceVersion": "70793",
+            "uid": "a839019a-fd0e-4c3a-9705-bc43470b5f88"
+        },
+        "installedCSV": "rhcl-operator.v1.4.4",
+        "installplan": {
+            "apiVersion": "operators.coreos.com/v1alpha1",
+            "kind": "InstallPlan",
+            "name": "install-xb7qv",
+            "uuid": "a839019a-fd0e-4c3a-9705-bc43470b5f88"
+        },
+        "lastUpdated": "2026-12-19T01:22:32Z",
+        "state": "AtLatestKnown"
+    }
+}

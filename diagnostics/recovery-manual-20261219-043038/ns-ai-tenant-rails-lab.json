@@ -1,0 +1,21 @@
+{
+  "name": "ai-tenant-rails-lab",
+  "labels": {
+    "ai-gateway.opendatahub.io/tenant": "rails-lab",
+    "app.kubernetes.io/managed-by": "maas-controller",
+    "app.kubernetes.io/part-of": "modelsasservice",
+    "kubernetes.io/metadata.name": "ai-tenant-rails-lab",
+    "maas.opendatahub.io/gateway-access": "true",
+    "maas.opendatahub.io/gateway-access-rails-lab": "true",
+    "maas.opendatahub.io/managed-by-aitenant": "true",
+    "maas.opendatahub.io/tenant-name": "rails-lab",
+    "maas.opendatahub.io/tenant-namespace": "ai-tenant-rails-lab",
+    "opendatahub.io/generated-namespace": "true",
+    "openshift-pipelines.tekton.dev/namespace-reconcile-version": "1.24.5",
+    "openshift-pipelines.tekton.dev/namespace-trusted-configmaps-version": "1.24.5",
+    "pod-security.kubernetes.io/audit": "baseline",
+    "pod-security.kubernetes.io/audit-version": "latest",
+    "pod-security.kubernetes.io/warn": "baseline",
+    "pod-security.kubernetes.io/warn-version": "latest"
+  }
+}

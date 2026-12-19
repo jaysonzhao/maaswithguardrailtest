@@ -1,0 +1,17 @@
+{
+  "name": "oss-rails-lab",
+  "labels": {
+    "app.kubernetes.io/managed-by": "maas-oss-demo",
+    "demo.openshift.ai/tenant": "rails-lab",
+    "kubernetes.io/metadata.name": "oss-rails-lab",
+    "maas.opendatahub.io/gateway-access": "true",
+    "maas.opendatahub.io/gateway-access-rails-lab": "true",
+    "opendatahub.io/dashboard": "true",
+    "openshift-pipelines.tekton.dev/namespace-reconcile-version": "1.24.5",
+    "openshift-pipelines.tekton.dev/namespace-trusted-configmaps-version": "1.24.5",
+    "pod-security.kubernetes.io/audit": "baseline",
+    "pod-security.kubernetes.io/audit-version": "latest",
+    "pod-security.kubernetes.io/warn": "baseline",
+    "pod-security.kubernetes.io/warn-version": "latest"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSModelRef",
+  "metadata": {
+    "name": "guard-privacy",
+    "namespace": "ng-maas-privacy",
+    "uid": "6b4735c7-c44d-4cfc-9825-cefb50689069",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSModelRef\",\"metadata\":{\"annotations\":{\"openshift.io/description\":\"Guardrail profile privacy routed to granite-2b.\",\"openshift.io/display-name\":\"Granite 2B via NeMo privacy\"},\"name\":\"guard-privacy\",\"namespace\":\"ng-maas-privacy\"},\"spec\":{\"modelRef\":{\"kind\":\"ExternalModel\",\"name\":\"guard-privacy\"}}}\n",
+      "openshift.io/description": "Guardrail profile privacy routed to granite-2b.",
+      "openshift.io/display-name": "Granite 2B via NeMo privacy"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/model-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRef": {
+      "kind": "ExternalModel",
+      "name": "guard-privacy"
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

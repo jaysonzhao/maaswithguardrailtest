@@ -1,0 +1,45 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSSubscription",
+  "metadata": {
+    "name": "oss-pii-only",
+    "namespace": "ai-tenant-rails-lab",
+    "uid": "66e3ff18-b1f6-4888-acca-f180777f202f",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSSubscription\",\"metadata\":{\"annotations\":{},\"name\":\"oss-pii-only\",\"namespace\":\"ai-tenant-rails-lab\"},\"spec\":{\"modelRefs\":[{\"name\":\"gpt-oss-20b\",\"namespace\":\"oss-rails-lab\",\"tokenRateLimits\":[{\"limit\":20000,\"window\":\"1h\"}]}],\"owner\":{\"users\":[\"system:serviceaccount:oss-rails-lab:oss-pii-only\"]},\"priority\":10}}\n"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/subscription-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRefs": [
+      {
+        "name": "gpt-oss-20b",
+        "namespace": "oss-rails-lab",
+        "tokenRateLimits": [
+          {
+            "limit": 20000,
+            "window": "1m"
+          }
+        ]
+      }
+    ],
+    "owner": {
+      "users": [
+        "system:serviceaccount:oss-rails-lab:oss-pii-only"
+      ]
+    },
+    "priority": 10
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

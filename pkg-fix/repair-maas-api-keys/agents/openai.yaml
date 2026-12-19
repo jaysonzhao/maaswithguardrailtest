@@ -1,0 +1,15 @@
+interface:
+  display_name: Repair OpenShift AI MaaS API keys
+  short_description: Diagnose API key and subscription errors on OpenShift AI
+  default_prompt: Use $repair-maas-api-keys to check OpenShift AI dashboard API key
+    and subscription errors, identify the failing component, and verify a targeted
+    repair.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,60 @@
+{
+  "apiVersion": "trustyai.opendatahub.io/v1alpha1",
+  "kind": "NemoGuardrails",
+  "metadata": {
+    "name": "rails",
+    "namespace": "ng-maas-ticket",
+    "uid": "a707c15f-0a1a-40d0-bfcc-4fd285c0d922",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"trustyai.opendatahub.io/v1alpha1\",\"kind\":\"NemoGuardrails\",\"metadata\":{\"annotations\":{\"security.opendatahub.io/enable-auth\":\"true\"},\"name\":\"rails\",\"namespace\":\"ng-maas-ticket\"},\"spec\":{\"env\":[{\"name\":\"OPENAI_API_KEY\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"api-key\",\"name\":\"shared-model-auth\"}}},{\"name\":\"MAIN_MODEL_ENGINE\",\"value\":\"openai\"},{\"name\":\"MAIN_MODEL_BASE_URL\",\"value\":\"http://granite-2b-predictor.vllm-staging.svc.cluster.local:8080/v1\"},{\"name\":\"OPENAI_BASE_URL\",\"value\":\"http://granite-2b-predictor.vllm-staging.svc.cluster.local:8080/v1\"}],\"nemoConfigs\":[{\"configMaps\":[\"rails-config\"],\"default\":true,\"name\":\"ticket\"}],\"replicas\":1}}\n",
+      "security.opendatahub.io/enable-auth": "true"
+    },
+    "finalizers": [
+      "trustyai.opendatahub.io/nemo-guardrails-finalizer"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "aiGatewayMode": false,
+    "env": [
+      {
+        "name": "OPENAI_API_KEY",
+        "valueFrom": {
+          "secretKeyRef": {
+            "key": "api-key",
+            "name": "shared-model-auth"
+          }
+        }
+      },
+      {
+        "name": "MAIN_MODEL_ENGINE",
+        "value": "openai"
+      },
+      {
+        "name": "MAIN_MODEL_BASE_URL",
+        "value": "http://granite-2b-predictor.vllm-staging.svc.cluster.local:8080/v1"
+      },
+      {
+        "name": "OPENAI_BASE_URL",
+        "value": "http://granite-2b-predictor.vllm-staging.svc.cluster.local:8080/v1"
+      }
+    ],
+    "exposeRoute": true,
+    "nemoConfigs": [
+      {
+        "configMaps": [
+          "rails-config"
+        ],
+        "default": true,
+        "name": "ticket"
+      }
+    ],
+    "replicas": 1
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

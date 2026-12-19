@@ -1,0 +1,141 @@
+Cluster api.ocp.qmgmn.sandbox483.opentlc.com
+
+UTC 2026-12-19T03:25:46.589812+00:00
+RHCL rhcl-operator.v1.4.4 Installing InstallWaiting
+OPERATOR ready/desired 0 / 1
+  manager requests {'cpu': '200m', 'memory': '200Mi'} limits {'cpu': '200m', 'memory': '300Mi'}
+  readinessProbe timeout 1 period 10 failures 3
+  livenessProbe timeout 1 period 20 failures 3
+NODE ip-10-0-28-205.us-east-2.compute.internal Ready True DiskPressure True MemoryPressure False
+NODE ip-10-0-44-166.us-east-2.compute.internal Ready True DiskPressure True MemoryPressure False
+TENANT models-as-a-service gateway openshift-ingress maas-default-gateway phase Active
+TENANT rails-lab gateway openshift-ingress rails-lab-gateway phase Active
+MODEL llm gateway refs [('openshift-ingress', 'maas-default-gateway')] ready True
+MODEL oss-rails-lab gateway refs [('openshift-ingress', 'rails-lab-gateway')] ready False
+  FS ip-10-0-28-205.us-east-2.compute.internal nodefs available 14.87GiB total 99.44GiB freeInodes 31219431
+  FS ip-10-0-28-205.us-east-2.compute.internal imagefs available 14.87GiB total 99.44GiB freeInodes 31219431
+  FS ip-10-0-28-205.us-east-2.compute.internal containerfs available 14.87GiB total 99.44GiB freeInodes 31219431
+  FS ip-10-0-44-166.us-east-2.compute.internal nodefs available 15.28GiB total 99.44GiB freeInodes 32095120
+  FS ip-10-0-44-166.us-east-2.compute.internal imagefs available 15.28GiB total 99.44GiB freeInodes 32095120
+  FS ip-10-0-44-166.us-east-2.compute.internal containerfs available 15.28GiB total 99.44GiB freeInodes 32095120
+  FS ip-10-0-54-23.us-east-2.compute.internal nodefs available 412.50GiB total 499.44GiB freeInodes 261439901
+  FS ip-10-0-54-23.us-east-2.compute.internal imagefs available 412.50GiB total 499.44GiB freeInodes 261439901
+  FS ip-10-0-54-23.us-east-2.compute.internal containerfs available 412.50GiB total 499.44GiB freeInodes 261439901
+  FS ip-10-0-83-32.us-east-2.compute.internal nodefs available 43.07GiB total 99.44GiB freeInodes 50012609
+  FS ip-10-0-83-32.us-east-2.compute.internal imagefs available 43.07GiB total 99.44GiB freeInodes 50012609
+  FS ip-10-0-83-32.us-east-2.compute.internal containerfs available 43.07GiB total 99.44GiB freeInodes 50012609
+POD kuadrant-operator-controller-manager-5fd5ff8795-44cvn node ip-10-0-83-32.us-east-2.compute.internal ready False restarts 87 now CrashLoopBackOff last Error 137 2026-12-19T03:20:52Z
+GAP pod metrics kuadrant-operator-controller-manager-5fd5ff8795-44cvn NotFound
+  EVENT 2026-12-18T17:53:10Z ProbeError count 138 probe_timeout timeout
+  EVENT 2026-12-18T17:38:57Z ProbeError count 337 probe_timeout timeout
+  EVENT 2026-12-18T16:49:44Z Unhealthy count 240 probe_timeout timeout
+  EVENT 2026-12-18T18:02:30Z Killing count 52 liveness_failure
+  EVENT 2026-12-18T18:03:45Z BackOff count 132
+  EVENT 2026-12-19T01:16:11Z NetworkNotReady count 1
+  EVENT 2026-12-19T01:16:12Z FailedMount count 2
+  EVENT 2026-12-19T03:12:16Z ProbeError count 238 probe_timeout timeout
+  EVENT 2026-12-19T01:21:36Z Unhealthy count 7 probe_timeout timeout
+  EVENT 2026-12-19T01:21:41Z ProbeError count 4 probe_timeout timeout
+  EVENT 2026-12-19T01:20:01Z Unhealthy count 1 liveness_failure probe_timeout timeout
+  EVENT 2026-12-19T03:12:41Z Killing count 32 liveness_failure
+  EVENT 2026-12-19T03:22:22Z BackOff count 80
+  EVENT 2026-12-19T01:42:11Z ProbeError count 1
+  SIGNALS recent instance {}
+  SIGNALS previous instance {}
+ENDPOINTS openshift-operators/kuadrant-operator-wasm explicitly Ready 1 of 1 targets kuadrant-operator-controller-manager-5fd5ff8795-44cvn
+ENDPOINTS redhat-ai-gateway-infra/maas-api explicitly Ready 1 of 1 targets maas-api-776d5d8998-2cmz9
+ENDPOINTS redhat-ai-gateway-infra/postgres explicitly Ready 1 of 1 targets postgres-579cfbfbb8-nhm67
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd8877znr node ip-10-0-54-23.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 10691354n memory 116408Ki 2026-12-19T03:26:00Z
+  SIGNALS recent instance {'wasm_fail_stream': 159, 'shim_load_failed': 4, 'remote_fetch_failed': 2, 'fail_closed': 8, 'refused': 3}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88vmb68 node ip-10-0-83-32.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 21023169n memory 119132Ki 2026-12-19T03:26:08Z
+  SIGNALS recent instance {'shim_load_failed': 4, 'remote_fetch_failed': 2, 'fail_closed': 8, 'refused': 3}
+FILTER kuadrant-auth-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER kuadrant-maas-default-gateway generation 24 WASM name found True retry field present False
+FILTER kuadrant-ratelimiting-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER maas-default-gateway-authn-ssl generation 1 WASM name found False retry field present False
+FILTER maas-gateway-body-buffer-limit generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs-rails-lab generation 1 WASM name found False retry field present False
+FILTER payload-processing generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-filters generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-routes generation 2 WASM name found False retry field present False
+POLICY authpolicies.kuadrant.io maas-gateway-auth [('Accepted', 'True', 'Accepted'), ('Enforced', 'True', 'Enforced')]
+HPA maas-default-gateway-data-science-gateway-class target maas-default-gateway-data-science-gateway-class owns replica set True AbleToScale True
+HPA maas-default-gateway-openshift-default target maas-default-gateway-openshift-default owns replica set False AbleToScale False
+TLS probe skipped. Confirm a trusted listener first. maas.apps.ocp.qmgmn.sandbox483.opentlc.com
+REVIEW no Succeeded RHCL CSV, operator unready, node disk pressure, no confirmed Ready operator WASM endpoint, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd8877znr, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd88vmb68
+Waiting for the second sample.
+
+UTC 2026-12-19T03:27:33.684900+00:00
+RHCL rhcl-operator.v1.4.4 Installing InstallWaiting
+OPERATOR ready/desired 0 / 1
+  manager requests {'cpu': '200m', 'memory': '200Mi'} limits {'cpu': '200m', 'memory': '300Mi'}
+  readinessProbe timeout 1 period 10 failures 3
+  livenessProbe timeout 1 period 20 failures 3
+NODE ip-10-0-28-205.us-east-2.compute.internal Ready True DiskPressure True MemoryPressure False
+NODE ip-10-0-44-166.us-east-2.compute.internal Ready True DiskPressure True MemoryPressure False
+TENANT models-as-a-service gateway openshift-ingress maas-default-gateway phase Active
+TENANT rails-lab gateway openshift-ingress rails-lab-gateway phase Active
+MODEL llm gateway refs [('openshift-ingress', 'maas-default-gateway')] ready True
+MODEL oss-rails-lab gateway refs [('openshift-ingress', 'rails-lab-gateway')] ready False
+  FS ip-10-0-28-205.us-east-2.compute.internal nodefs available 14.82GiB total 99.44GiB freeInodes 31105368
+  FS ip-10-0-28-205.us-east-2.compute.internal imagefs available 14.82GiB total 99.44GiB freeInodes 31105368
+  FS ip-10-0-28-205.us-east-2.compute.internal containerfs available 14.82GiB total 99.44GiB freeInodes 31105368
+  FS ip-10-0-44-166.us-east-2.compute.internal nodefs available 17.08GiB total 99.44GiB freeInodes 35865630
+  FS ip-10-0-44-166.us-east-2.compute.internal imagefs available 17.08GiB total 99.44GiB freeInodes 35865630
+  FS ip-10-0-44-166.us-east-2.compute.internal containerfs available 17.08GiB total 99.44GiB freeInodes 35865630
+  FS ip-10-0-54-23.us-east-2.compute.internal nodefs available 412.50GiB total 499.44GiB freeInodes 261439931
+  FS ip-10-0-54-23.us-east-2.compute.internal imagefs available 412.50GiB total 499.44GiB freeInodes 261439931
+  FS ip-10-0-54-23.us-east-2.compute.internal containerfs available 412.50GiB total 499.44GiB freeInodes 261439931
+  FS ip-10-0-83-32.us-east-2.compute.internal nodefs available 43.09GiB total 99.44GiB freeInodes 50012607
+  FS ip-10-0-83-32.us-east-2.compute.internal imagefs available 43.09GiB total 99.44GiB freeInodes 50012607
+  FS ip-10-0-83-32.us-east-2.compute.internal containerfs available 43.09GiB total 99.44GiB freeInodes 50012607
+POD kuadrant-operator-controller-manager-5fd5ff8795-44cvn node ip-10-0-83-32.us-east-2.compute.internal ready True restarts 89 now Running last Error 137 2026-12-19T03:27:32Z
+GAP pod metrics kuadrant-operator-controller-manager-5fd5ff8795-44cvn NotFound
+  EVENT 2026-12-18T17:53:10Z ProbeError count 138 probe_timeout timeout
+  EVENT 2026-12-18T17:38:57Z ProbeError count 337 probe_timeout timeout
+  EVENT 2026-12-18T16:49:44Z Unhealthy count 240 probe_timeout timeout
+  EVENT 2026-12-18T18:02:30Z Killing count 52 liveness_failure
+  EVENT 2026-12-18T18:03:45Z BackOff count 132
+  EVENT 2026-12-19T01:16:11Z NetworkNotReady count 1
+  EVENT 2026-12-19T01:16:12Z FailedMount count 2
+  EVENT 2026-12-19T03:27:12Z ProbeError count 263 probe_timeout timeout
+  EVENT 2026-12-19T01:21:36Z Unhealthy count 7 probe_timeout timeout
+  EVENT 2026-12-19T01:21:41Z ProbeError count 4 probe_timeout timeout
+  EVENT 2026-12-19T01:20:01Z Unhealthy count 1 liveness_failure probe_timeout timeout
+  EVENT 2026-12-19T03:27:21Z Killing count 35 liveness_failure
+  EVENT 2026-12-19T03:22:22Z BackOff count 80
+  EVENT 2026-12-19T01:42:11Z ProbeError count 1
+  SIGNALS recent instance {}
+  SIGNALS previous instance {}
+ENDPOINTS openshift-operators/kuadrant-operator-wasm explicitly Ready 1 of 1 targets kuadrant-operator-controller-manager-5fd5ff8795-44cvn
+ENDPOINTS redhat-ai-gateway-infra/maas-api explicitly Ready 1 of 1 targets maas-api-776d5d8998-2cmz9
+ENDPOINTS redhat-ai-gateway-infra/postgres explicitly Ready 1 of 1 targets postgres-579cfbfbb8-nhm67
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd8877znr node ip-10-0-54-23.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 12243254n memory 116540Ki 2026-12-19T03:27:56Z
+  SIGNALS recent instance {'wasm_fail_stream': 13}
+GATEWAY owner maas-default-gateway-data-science-gateway-class
+POD maas-default-gateway-data-science-gateway-class-688556fd88vmb68 node ip-10-0-83-32.us-east-2.compute.internal ready True restarts 0 now Running last - - -
+  CURRENT USAGE istio-proxy CPU 22944676n memory 119524Ki 2026-12-19T03:28:05Z
+  SIGNALS recent instance no log evidence
+FILTER kuadrant-auth-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER kuadrant-maas-default-gateway generation 24 WASM name found True retry field present False
+FILTER kuadrant-ratelimiting-maas-default-gateway generation 1 WASM name found False retry field present False
+FILTER maas-default-gateway-authn-ssl generation 1 WASM name found False retry field present False
+FILTER maas-gateway-body-buffer-limit generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs generation 1 WASM name found False retry field present False
+FILTER maas-model-access-logs-rails-lab generation 1 WASM name found False retry field present False
+FILTER payload-processing generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-filters generation 1 WASM name found False retry field present False
+FILTER payload-processing-external-model-routes generation 2 WASM name found False retry field present False
+POLICY authpolicies.kuadrant.io maas-gateway-auth [('Accepted', 'True', 'Accepted'), ('Enforced', 'True', 'Enforced')]
+HPA maas-default-gateway-data-science-gateway-class target maas-default-gateway-data-science-gateway-class owns replica set True AbleToScale True
+HPA maas-default-gateway-openshift-default target maas-default-gateway-openshift-default owns replica set False AbleToScale False
+TLS probe skipped. Confirm a trusted listener first. maas.apps.ocp.qmgmn.sandbox483.opentlc.com
+REVIEW no Succeeded RHCL CSV, node disk pressure, recent proxy WASM errors on maas-default-gateway-data-science-gateway-class-688556fd8877znr
+Read gaps across samples 2 No cluster changes. Review names before sharing.

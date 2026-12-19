@@ -1,0 +1,50 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSSubscription",
+  "metadata": {
+    "name": "gpt-oss-20b-free",
+    "namespace": "models-as-a-service",
+    "uid": "0229f637-6542-4c8d-898c-29c38d679255",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSSubscription\",\"metadata\":{\"annotations\":{\"openshift.io/description\":\"Free tier: 100 tokens/min for all authenticated users\",\"openshift.io/display-name\":\"gpt-oss-20b Free Tier\"},\"name\":\"gpt-oss-20b-free\",\"namespace\":\"models-as-a-service\"},\"spec\":{\"modelRefs\":[{\"name\":\"gpt-oss-20b\",\"namespace\":\"llm\",\"tokenRateLimits\":[{\"limit\":100,\"window\":\"1m\"}]}],\"owner\":{\"groups\":[{\"name\":\"system:authenticated\"}],\"users\":[]},\"priority\":11}}\n",
+      "openshift.io/description": "Free tier: 100 tokens/min for all authenticated users",
+      "openshift.io/display-name": "gpt-oss-20b Free Tier"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/subscription-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRefs": [
+      {
+        "name": "gpt-oss-20b",
+        "namespace": "llm",
+        "tokenRateLimits": [
+          {
+            "limit": 100,
+            "window": "1m"
+          }
+        ]
+      }
+    ],
+    "owner": {
+      "groups": [
+        {
+          "name": "group1"
+        },
+        {
+          "name": "system:authenticated"
+        }
+      ],
+      "users": []
+    },
+    "priority": 11
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

@@ -1,0 +1,489 @@
+{
+  "apiVersion": "kuadrant.io/v1",
+  "kind": "AuthPolicy",
+  "metadata": {
+    "name": "rails-lab-gateway-maas-auth",
+    "namespace": "openshift-ingress",
+    "uid": "763348b7-e666-44cf-a803-8c16ed764197",
+    "labels": {
+      "app.kubernetes.io/component": "gateway-auth",
+      "app.kubernetes.io/managed-by": "maas-controller",
+      "app.kubernetes.io/part-of": "maas-gateway-auth"
+    },
+    "annotations": null,
+    "finalizers": null,
+    "ownerReferences": [
+      {
+        "apiVersion": "gateway.networking.k8s.io/v1",
+        "controller": true,
+        "kind": "Gateway",
+        "name": "rails-lab-gateway",
+        "uid": "fd3901cd-d91e-458b-bffa-d759da0e7b40"
+      }
+    ]
+  },
+  "spec": {
+    "defaults": {
+      "rules": {
+        "authentication": {
+          "api-keys": {
+            "metrics": false,
+            "plain": {
+              "selector": "request.headers.authorization"
+            },
+            "priority": 0,
+            "when": [
+              {
+                "operator": "matches",
+                "selector": "request.headers.authorization",
+                "value": "^Bearer sk-oai-.*"
+              }
+            ]
+          },
+          "openshift-identities": {
+            "kubernetesTokenReview": {
+              "audiences": [
+                "https://kubernetes.default.svc"
+              ]
+            },
+            "metrics": false,
+            "priority": 2
+          }
+        },
+        "authorization": {
+          "auth-valid": {
+            "metrics": false,
+            "opa": {
+              "allValues": false,
+              "rego": "allow {\n  object.get(input.auth.metadata, \"apiKeyValidation\", {})\n  input.auth.metadata.apiKeyValidation.valid == true\n  unexpired\n}\nallow {\n  not input.auth.metadata.apiKeyValidation\n}\nunexpired {\n  not input.auth.metadata.apiKeyValidation.expiresAt\n}\nunexpired {\n  time.now_ns() < time.parse_rfc3339_ns(input.auth.metadata.apiKeyValidation.expiresAt)\n}",
+              "version": "v0"
+            },
+            "priority": 0
+          },
+          "deny-api-key-management": {
+            "metrics": false,
+            "patternMatching": {
+              "patterns": [
+                {
+                  "predicate": "false"
+                }
+              ]
+            },
+            "priority": 0,
+            "when": [
+              {
+                "predicate": "(request.headers.authorization.matches(\"^Bearer sk-oai-.*\")) && (request.path == \"/maas-api/v1/api-keys\" || request.path.startsWith(\"/maas-api/v1/api-keys/\"))"
+              }
+            ]
+          },
+          "deny-client-identity-headers": {
+            "metrics": false,
+            "patternMatching": {
+              "patterns": [
+                {
+                  "predicate": "!(\"x-maas-username\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-group\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-exact-groups\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-keyname\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-subscription-rate-limit-id\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-organization-id\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-cost-center\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-identity\" in request.headers)"
+                },
+                {
+                  "predicate": "!(\"x-maas-admin-scope\" in request.headers)"
+                },
+                {
+                  "predicate": "request.headers.all(name, !name.startsWith(\"x-aigateway-guardrail-\"))"
+                },
+                {
+                  "predicate": "request.headers.all(name, !name.startsWith(\"x-grid-\"))"
+                }
+              ]
+            },
+            "priority": 0
+          },
+          "guardrail-checks-known": {
+            "metrics": false,
+            "opa": {
+              "allValues": false,
+              "rego": "import future.keywords.every\n\nallow {\n  selected := object.get(input.auth.metadata[\"subscription-info\"], \"selectedGuardrailChecks\", null)\n  selected != null\n  every id, value in selected {\n    id in [\"3782aee2626511d0009732aabe5b713f91414b5f0a8881012bc7f0c2cde24c8d\",\"9b9a25f6f01382379e8780e0ca2e8516d0044fbf0cf2a41f555c39ed96d50382\"]\n    value == true\n  }\n}\n",
+              "version": "v0"
+            },
+            "priority": 0,
+            "when": [
+              {
+                "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+              }
+            ]
+          },
+          "require-group-membership": {
+            "metrics": false,
+            "opa": {
+              "allValues": false,
+              "rego": "allow {\n  object.get(input.auth.metadata[\"subscription-info\"], \"accessAllowed\", false) == true\n}",
+              "version": "v0"
+            },
+            "priority": 0,
+            "when": [
+              {
+                "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+              }
+            ]
+          },
+          "subscription-valid": {
+            "metrics": false,
+            "opa": {
+              "allValues": false,
+              "rego": "allow {\n\tobject.get(input.auth.metadata[\"subscription-info\"], \"name\", \"\") != \"\"\n\tobject.get(input.auth.metadata[\"subscription-info\"], \"error\", \"\") == \"\"\n\tphase := object.get(input.auth.metadata[\"subscription-info\"], \"phase\", \"\")\n\tany([phase == \"Active\", phase == \"Degraded\"])\n\tobject.get(input.auth.metadata[\"subscription-info\"], \"deletionTimestamp\", \"\") == \"\"\n}",
+              "version": "v0"
+            },
+            "priority": 0,
+            "when": [
+              {
+                "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "apiKeyValidation": {
+            "cache": {
+              "key": {
+                "expression": "[auth.identity.replace(\"Bearer \", \"\")]"
+              },
+              "ttl": 60
+            },
+            "http": {
+              "body": {
+                "expression": "{\"key\": auth.identity.replace(\"Bearer \", \"\")}"
+              },
+              "contentType": "application/json",
+              "method": "POST",
+              "url": "https://maas-api-rails-lab.redhat-ai-gateway-infra.svc.cluster.local:8443/internal/v1/api-keys/validate"
+            },
+            "metrics": false,
+            "priority": 0,
+            "when": [
+              {
+                "predicate": "auth.identity.matches(\"^(Bearer )?sk-oai-.*\")"
+              }
+            ]
+          },
+          "subscription-info": {
+            "cache": {
+              "key": {
+                "expression": "[(((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) && \"keyId\" in auth.metadata.apiKeyValidation && auth.metadata.apiKeyValidation.keyId != \"\") ? string(size(\"api-key-id\")) + \":\" + (\"api-key-id\") + string(size(auth.metadata.apiKeyValidation.keyId)) + \":\" + (auth.metadata.apiKeyValidation.keyId) + string(size(auth.metadata.apiKeyValidation.username)) + \":\" + (auth.metadata.apiKeyValidation.username) + string(size(auth.metadata.apiKeyValidation.subscription)) + \":\" + (auth.metadata.apiKeyValidation.subscription) + string(size(((size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" ? request.path.split(\"/\").filter(x, x != \"\")[0] + \"/\" + request.path.split(\"/\").filter(x, x != \"\")[1] : (\"x-gateway-model-name\" in request.headers   ? request.headers[\"x-gateway-model-name\"]   : \"\"))))) + \":\" + (((size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" ? request.path.split(\"/\").filter(x, x != \"\")[0] + \"/\" + request.path.split(\"/\").filter(x, x != \"\")[1] : (\"x-gateway-model-name\" in request.headers   ? request.headers[\"x-gateway-model-name\"]   : \"\")))) : string(size(((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? \"api-key\" : (has(auth.identity.iss) ? \"oidc\" : \"token-review\")))) + \":\" + (((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? \"api-key\" : (has(auth.identity.iss) ? \"oidc\" : \"token-review\"))) + string(size((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.userId : (has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username)))) + \":\" + ((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.userId : (has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username))) + string(size((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.username : (has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username)))) + \":\" + ((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.username : (has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username))) + string(size((!(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) && has(auth.identity.iss) ? auth.identity.iss : \"\"))) + \":\" + ((!(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) && has(auth.identity.iss) ? auth.identity.iss : \"\")) + string(size((!(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) && has(auth.identity.sub) ? auth.identity.sub : \"\"))) + \":\" + ((!(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) && has(auth.identity.sub) ? auth.identity.sub : \"\")) + string(size((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? \"\" : (\"org_id\" in auth.identity && type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') ? auth.identity[\"org_id\"] : \"\"))) + \":\" + ((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? \"\" : (\"org_id\" in auth.identity && type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') ? auth.identity[\"org_id\"] : \"\")) + string(size(string(size(((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))))) + \":\" + ((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))).map(g, string(size(g)) + \":\" + g).join(\"\"))) + \":\" + (string(size(((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))))) + \":\" + ((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))).map(g, string(size(g)) + \":\" + g).join(\"\")) + string(size((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.subscription : (\"x-maas-subscription\" in request.headers ? request.headers[\"x-maas-subscription\"] : \"\"))) + \":\" + ((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.subscription : (\"x-maas-subscription\" in request.headers ? request.headers[\"x-maas-subscription\"] : \"\")) + string(size((\"x-maas-subscription\" in request.headers ? request.headers[\"x-maas-subscription\"] : \"\"))) + \":\" + ((\"x-maas-subscription\" in request.headers ? request.headers[\"x-maas-subscription\"] : \"\")) + string(size(((size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" ? request.path.split(\"/\").filter(x, x != \"\")[0] + \"/\" + request.path.split(\"/\").filter(x, x != \"\")[1] : (\"x-gateway-model-name\" in request.headers   ? request.headers[\"x-gateway-model-name\"]   : \"\"))))) + \":\" + (((size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" ? request.path.split(\"/\").filter(x, x != \"\")[0] + \"/\" + request.path.split(\"/\").filter(x, x != \"\")[1] : (\"x-gateway-model-name\" in request.headers   ? request.headers[\"x-gateway-model-name\"]   : \"\")))))]"
+              },
+              "ttl": 60
+            },
+            "http": {
+              "body": {
+                "expression": "{\n  \"groups\": (has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : [])),\n  \"username\": (has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.username : (has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username)),\n  \"requestedSubscription\": (has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.subscription : (\"x-maas-subscription\" in request.headers ? request.headers[\"x-maas-subscription\"] : \"\"),\n  \"requestedModel\": (size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" ? request.path.split(\"/\").filter(x, x != \"\")[0] + \"/\" + request.path.split(\"/\").filter(x, x != \"\")[1] : (\"x-gateway-model-name\" in request.headers   ? request.headers[\"x-gateway-model-name\"]   : \"\"))\n}"
+              },
+              "contentType": "application/json",
+              "method": "POST",
+              "url": "https://maas-api-rails-lab.redhat-ai-gateway-infra.svc.cluster.local:8443/internal/v1/subscriptions/select"
+            },
+            "metrics": false,
+            "priority": 1,
+            "when": [
+              {
+                "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+              }
+            ]
+          }
+        },
+        "response": {
+          "success": {
+            "filters": {
+              "identity": {
+                "json": {
+                  "properties": {
+                    "groups": {
+                      "expression": "(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))"
+                    },
+                    "groups_str": {
+                      "expression": "((has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.groups : (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))).join(\",\")"
+                    },
+                    "keyId": {
+                      "expression": "(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.keyId : \"\""
+                    },
+                    "keyName": {
+                      "expression": "(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.keyName : \"\""
+                    },
+                    "selected_subscription": {
+                      "expression": "has(auth.metadata[\"subscription-info\"].name) ? auth.metadata[\"subscription-info\"].name : \"\""
+                    },
+                    "selected_subscription_id": {
+                      "expression": "has(auth.metadata[\"subscription-info\"].rateLimitId) ? auth.metadata[\"subscription-info\"].rateLimitId : \"\""
+                    },
+                    "selected_subscription_key": {
+                      "expression": "(has(auth.metadata[\"subscription-info\"].namespace) && has(auth.metadata[\"subscription-info\"].name)) ? auth.metadata[\"subscription-info\"].namespace + \"/\" + auth.metadata[\"subscription-info\"].name + \"@\" + (has(auth.metadata[\"subscription-info\"].resolvedModel) && auth.metadata[\"subscription-info\"].resolvedModel != \"\" ? auth.metadata[\"subscription-info\"].resolvedModel : (size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" ? request.path.split(\"/\").filter(x, x != \"\")[0] + \"/\" + request.path.split(\"/\").filter(x, x != \"\")[1] : (\"x-gateway-model-name\" in request.headers   ? request.headers[\"x-gateway-model-name\"]   : \"\"))) : \"\""
+                    },
+                    "subscription_error": {
+                      "expression": "has(auth.metadata[\"subscription-info\"].error) ? auth.metadata[\"subscription-info\"].error : \"\""
+                    },
+                    "subscription_error_message": {
+                      "expression": "has(auth.metadata[\"subscription-info\"].message) ? auth.metadata[\"subscription-info\"].message : \"\""
+                    },
+                    "subscription_info": {
+                      "expression": "has(auth.metadata[\"subscription-info\"].name) ? auth.metadata[\"subscription-info\"] : {}"
+                    },
+                    "userid": {
+                      "expression": "(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.username : (has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username))"
+                    }
+                  }
+                },
+                "metrics": true,
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "X-MaaS-Cost-Center": {
+                "metrics": false,
+                "plain": {
+                  "expression": "auth.metadata[\"subscription-info\"].costCenter"
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "has(auth.metadata[\"subscription-info\"].costCenter) && auth.metadata[\"subscription-info\"].costCenter != \"\""
+                  }
+                ]
+              },
+              "X-MaaS-Group": {
+                "metrics": false,
+                "plain": {
+                  "expression": "(has(auth.metadata.apiKeyValidation.groupsJSON) ? auth.metadata.apiKeyValidation.groupsJSON : (has(auth.metadata.apiKeyValidation.groups) ? (size(auth.metadata.apiKeyValidation.groups) > 0 ? '[\"' + auth.metadata.apiKeyValidation.groups.join('\",\"') + '\"]' : '[]') : '[]'))"
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "request.headers.authorization.matches(\"^Bearer sk-oai-.*\")"
+                  }
+                ]
+              },
+              "X-MaaS-Group-Token": {
+                "key": "X-MaaS-Group",
+                "metrics": false,
+                "plain": {
+                  "expression": "size((has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : []))) > 0 ? '[\"system:authenticated\",\"' + (has(auth.identity.iss) ? (\"org_id\" in auth.identity ? (type(auth.identity[\"org_id\"]) == string && auth.identity[\"org_id\"].matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') && (!has(auth.identity.groups) || size(auth.identity.groups) <= 128 && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/'))) ? (has(auth.identity.groups) ? auth.identity.groups.map(g, auth.identity[\"org_id\"] + \"/\" + g) : []) : []) : (has(auth.identity.groups) && auth.identity.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$')) && auth.identity.groups.all(g, !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.groups : [])) : (has(auth.identity.user.groups) && auth.identity.user.groups.all(g, type(g) == string && g.matches('^[A-Za-z0-9:#._/ -]+$') && !g.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/')) ? auth.identity.user.groups : [])).join('\",\"') + '\"]' : '[\"system:authenticated\"]'"
+                },
+                "priority": 1,
+                "when": [
+                  {
+                    "predicate": "!request.headers.authorization.startsWith(\"Bearer sk-oai-\") && !(\"org_id\" in auth.identity)"
+                  }
+                ]
+              },
+              "X-MaaS-Identity": {
+                "json": {
+                  "properties": {
+                    "claims": {
+                      "expression": "\"org_id\" in auth.identity ? {\"iss\": auth.identity.iss, \"sub\": auth.identity.sub, \"aud\": auth.identity.aud, \"azp\": auth.identity.azp, \"name\": has(auth.identity.name) ? auth.identity.name : \"\", \"given_name\": has(auth.identity.given_name) ? auth.identity.given_name : \"\", \"family_name\": has(auth.identity.family_name) ? auth.identity.family_name : \"\", \"preferred_username\": has(auth.identity.preferred_username) ? auth.identity.preferred_username : \"\", \"email\": has(auth.identity.email) ? auth.identity.email : \"\", \"groups\": has(auth.identity.groups) ? auth.identity.groups : [], \"org_id\": auth.identity[\"org_id\"], \"org_name\": \"org_name\" in auth.identity ? auth.identity[\"org_name\"] : \"\", \"roles\": \"roles\" in auth.identity ? auth.identity[\"roles\"] : []} : {\"iss\": auth.identity.iss, \"sub\": auth.identity.sub, \"aud\": auth.identity.aud, \"azp\": auth.identity.azp, \"name\": has(auth.identity.name) ? auth.identity.name : \"\", \"given_name\": has(auth.identity.given_name) ? auth.identity.given_name : \"\", \"family_name\": has(auth.identity.family_name) ? auth.identity.family_name : \"\", \"preferred_username\": has(auth.identity.preferred_username) ? auth.identity.preferred_username : \"\", \"email\": has(auth.identity.email) ? auth.identity.email : \"\", \"groups\": has(auth.identity.groups) ? auth.identity.groups : []}"
+                    },
+                    "source": {
+                      "value": "oidc"
+                    }
+                  }
+                },
+                "metrics": false,
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "false"
+                  }
+                ]
+              },
+              "X-MaaS-KeyName": {
+                "key": "x-maas-keyname",
+                "metrics": false,
+                "plain": {
+                  "expression": "auth.metadata.apiKeyValidation.keyName"
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "request.headers.authorization.matches(\"^Bearer sk-oai-.*\")"
+                  }
+                ]
+              },
+              "X-MaaS-Subscription": {
+                "metrics": false,
+                "plain": {
+                  "expression": "(has(auth.metadata) && has(auth.metadata.apiKeyValidation)) ? auth.metadata.apiKeyValidation.subscription : (\"x-maas-subscription\" in request.headers ? request.headers[\"x-maas-subscription\"] : \"\")"
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "has(auth.metadata) && has(auth.metadata.apiKeyValidation) && auth.metadata.apiKeyValidation.subscription != \"\""
+                  }
+                ]
+              },
+              "X-MaaS-Subscription-Rate-Limit-Id": {
+                "metrics": false,
+                "plain": {
+                  "expression": "auth.metadata[\"subscription-info\"].rateLimitId"
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "has(auth.metadata[\"subscription-info\"].rateLimitId) && auth.metadata[\"subscription-info\"].rateLimitId != \"\""
+                  }
+                ]
+              },
+              "X-MaaS-Username": {
+                "metrics": false,
+                "plain": {
+                  "selector": "auth.metadata.apiKeyValidation.username"
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "request.headers.authorization.matches(\"^Bearer sk-oai-.*\")"
+                  }
+                ]
+              },
+              "X-MaaS-Username-Token": {
+                "key": "X-MaaS-Username",
+                "metrics": false,
+                "plain": {
+                  "expression": "has(auth.identity.preferred_username) ? auth.identity.preferred_username : (has(auth.identity.sub) ? auth.identity.sub : auth.identity.user.username)"
+                },
+                "priority": 1,
+                "when": [
+                  {
+                    "predicate": "!request.headers.authorization.startsWith(\"Bearer sk-oai-\")"
+                  }
+                ]
+              },
+              "x-aigateway-guardrail-3782aee2626511d0009732aabe5b713f91414b5f0a8881012bc7f0c2cde24c8d": {
+                "metrics": false,
+                "plain": {
+                  "expression": "(has(auth.metadata[\"subscription-info\"].selectedGuardrailChecks) && \"3782aee2626511d0009732aabe5b713f91414b5f0a8881012bc7f0c2cde24c8d\" in auth.metadata[\"subscription-info\"].selectedGuardrailChecks && auth.metadata[\"subscription-info\"].selectedGuardrailChecks[\"3782aee2626511d0009732aabe5b713f91414b5f0a8881012bc7f0c2cde24c8d\"] == true) ? \"true\" : \"false\""
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+                  }
+                ]
+              },
+              "x-aigateway-guardrail-9b9a25f6f01382379e8780e0ca2e8516d0044fbf0cf2a41f555c39ed96d50382": {
+                "metrics": false,
+                "plain": {
+                  "expression": "(has(auth.metadata[\"subscription-info\"].selectedGuardrailChecks) && \"9b9a25f6f01382379e8780e0ca2e8516d0044fbf0cf2a41f555c39ed96d50382\" in auth.metadata[\"subscription-info\"].selectedGuardrailChecks && auth.metadata[\"subscription-info\"].selectedGuardrailChecks[\"9b9a25f6f01382379e8780e0ca2e8516d0044fbf0cf2a41f555c39ed96d50382\"] == true) ? \"true\" : \"false\""
+                },
+                "priority": 0,
+                "when": [
+                  {
+                    "predicate": "(size(request.path.split(\"/\").filter(x, x != \"\")) >= 2 && request.path.split(\"/\").filter(x, x != \"\")[0] != \"v1\" && request.path.split(\"/\").filter(x, x != \"\")[0] != \"maas-api\" || \"x-gateway-model-name\" in request.headers)"
+                  }
+                ]
+              },
+              "x-gateway-inference-fairness-id": {
+                "metrics": false,
+                "plain": {
+                  "expression": "has(auth.metadata) && \"subscription-info\" in auth.metadata && has(auth.metadata[\"subscription-info\"].fairnessId) ? auth.metadata[\"subscription-info\"].fairnessId : \"\""
+                },
+                "priority": 0
+              },
+              "x-gateway-inference-objective": {
+                "metrics": false,
+                "plain": {
+                  "expression": "has(auth.metadata) && \"subscription-info\" in auth.metadata && has(auth.metadata[\"subscription-info\"].objective) ? auth.metadata[\"subscription-info\"].objective : \"\""
+                },
+                "priority": 0
+              },
+              "x-llm-d-inference-fairness-id": {
+                "metrics": false,
+                "plain": {
+                  "expression": "has(auth.metadata) && \"subscription-info\" in auth.metadata && has(auth.metadata[\"subscription-info\"].fairnessId) ? auth.metadata[\"subscription-info\"].fairnessId : \"\""
+                },
+                "priority": 0
+              },
+              "x-llm-d-inference-objective": {
+                "metrics": false,
+                "plain": {
+                  "expression": "has(auth.metadata) && \"subscription-info\" in auth.metadata && has(auth.metadata[\"subscription-info\"].objective) ? auth.metadata[\"subscription-info\"].objective : \"\""
+                },
+                "priority": 0
+              },
+              "x-maas-organization-id": {
+                "metrics": false,
+                "plain": {
+                  "expression": "has(auth.metadata) && \"subscription-info\" in auth.metadata && has(auth.metadata[\"subscription-info\"].organizationId) ? auth.metadata[\"subscription-info\"].organizationId : \"\""
+                },
+                "priority": 0
+              }
+            }
+          },
+          "unauthenticated": {
+            "body": {
+              "value": "{\"error\":{\"message\":\"Authentication required\",\"type\":\"authentication_error\",\"code\":401}}"
+            },
+            "code": 401,
+            "headers": {
+              "content-type": {
+                "value": "application/json"
+              }
+            },
+            "message": {
+              "value": "Authentication required"
+            }
+          },
+          "unauthorized": {
+            "body": {
+              "expression": "'{\"error\":{\"message\":\"' + (has(auth.metadata[\"subscription-info\"].message) ? auth.metadata[\"subscription-info\"].message.replace('\\\\', '\\\\\\\\').replace('\"', '\\\\\"').replace('\\n', '\\\\n').replace('\\r', '\\\\r').replace('\\t', '\\\\t') : \"Access denied\") + '\",\"type\":\"authorization_error\",\"code\":403}}'"
+            },
+            "code": 403,
+            "headers": {
+              "content-type": {
+                "value": "application/json"
+              },
+              "x-ext-auth-reason": {
+                "expression": "has(auth.metadata[\"subscription-info\"].error) ? auth.metadata[\"subscription-info\"].error : \"unauthorized\""
+              }
+            }
+          }
+        }
+      },
+      "strategy": "atomic",
+      "when": [
+        {
+          "predicate": "request.path != \"/maas-api/health\" || request.method != \"GET\""
+        }
+      ]
+    },
+    "targetRef": {
+      "group": "gateway.networking.k8s.io",
+      "kind": "Gateway",
+      "name": "rails-lab-gateway"
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

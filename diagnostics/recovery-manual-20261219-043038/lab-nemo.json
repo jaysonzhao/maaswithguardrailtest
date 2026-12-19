@@ -1,0 +1,46 @@
+{
+  "apiVersion": "trustyai.opendatahub.io/v1alpha1",
+  "kind": "NemoGuardrails",
+  "metadata": {
+    "name": "oss-nemo",
+    "namespace": "ai-tenant-rails-lab",
+    "uid": "3e1675f5-d263-46b4-a68a-0b5a28803cec",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "demo.openshift.ai/tenant": "rails-lab",
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"trustyai.opendatahub.io/v1alpha1\",\"kind\":\"NemoGuardrails\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/managed-by\":\"maas-oss-demo\",\"demo.openshift.ai/tenant\":\"rails-lab\"},\"name\":\"oss-nemo\",\"namespace\":\"ai-tenant-rails-lab\"},\"spec\":{\"aiGatewayMode\":true,\"exposeRoute\":false,\"nemoConfigs\":[{\"configMaps\":[\"trustyai-service-operator-nemo-guardrails-default-pii\"],\"name\":\"default-pii\"},{\"configMaps\":[\"rails-prompt-injection\"],\"default\":true,\"name\":\"default-injection\"}],\"replicas\":1}}\n"
+    },
+    "finalizers": [
+      "trustyai.opendatahub.io/nemo-guardrails-finalizer"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "aiGatewayMode": true,
+    "exposeRoute": false,
+    "nemoConfigs": [
+      {
+        "configMaps": [
+          "trustyai-service-operator-nemo-guardrails-default-pii"
+        ],
+        "name": "default-pii"
+      },
+      {
+        "configMaps": [
+          "rails-prompt-injection"
+        ],
+        "default": true,
+        "name": "default-injection"
+      }
+    ],
+    "replicas": 1
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

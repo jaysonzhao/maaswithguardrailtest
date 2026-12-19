@@ -1,0 +1,38 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaasTenantConfig",
+  "metadata": {
+    "name": "default-tenant",
+    "namespace": "ai-tenant-rails-lab",
+    "uid": "1eac19f9-73e5-426e-a0b4-4d7b33498d69",
+    "labels": {
+      "ai-gateway.opendatahub.io/tenant": "rails-lab",
+      "app.kubernetes.io/managed-by": "maas-controller",
+      "app.kubernetes.io/part-of": "modelsasservice",
+      "maas.opendatahub.io/gateway-access": "true",
+      "maas.opendatahub.io/managed-by-aitenant": "true",
+      "maas.opendatahub.io/tenant-name": "rails-lab",
+      "maas.opendatahub.io/tenant-namespace": "ai-tenant-rails-lab"
+    },
+    "annotations": {
+      "maas.opendatahub.io/aitenant-name": "rails-lab",
+      "maas.opendatahub.io/aitenant-namespace": "ai-tenants",
+      "maas.opendatahub.io/payload-processing-status": "steady"
+    },
+    "finalizers": [
+      "ai-gateway-controller.opendatahub.io/praxis-cleanup",
+      "maas.opendatahub.io/tenant-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "apiTranslation": {
+      "enabled": true
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

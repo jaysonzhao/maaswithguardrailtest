@@ -1,0 +1,44 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSSubscription",
+  "metadata": {
+    "name": "guard-ticket-plan",
+    "namespace": "models-as-a-service",
+    "uid": "343d897b-4f9f-417e-a1f6-0a37e965bb64",
+    "labels": {
+      "app.kubernetes.io/part-of": "dual-nemo-maas"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSSubscription\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/part-of\":\"dual-nemo-maas\"},\"name\":\"guard-ticket-plan\",\"namespace\":\"models-as-a-service\"},\"spec\":{\"modelRefs\":[{\"name\":\"guard-ticket\",\"namespace\":\"ng-maas-ticket\",\"tokenRateLimits\":[{\"limit\":20000,\"window\":\"1h\"}]}],\"owner\":{\"users\":[\"system:serviceaccount:ng-maas-ticket:maas-nemo\"]}}}\n"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/subscription-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRefs": [
+      {
+        "name": "guard-ticket",
+        "namespace": "ng-maas-ticket",
+        "tokenRateLimits": [
+          {
+            "limit": 20000,
+            "window": "1h"
+          }
+        ]
+      }
+    ],
+    "owner": {
+      "users": [
+        "system:serviceaccount:ng-maas-ticket:maas-nemo"
+      ]
+    },
+    "priority": 0
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

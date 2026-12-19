@@ -1,0 +1,39 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSAuthPolicy",
+  "metadata": {
+    "name": "oss-demo-access",
+    "namespace": "ai-tenant-rails-lab",
+    "uid": "6f32845d-a939-4872-85d4-21eff2359000",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSAuthPolicy\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/managed-by\":\"maas-oss-demo\",\"demo.openshift.ai/tenant\":\"rails-lab\"},\"name\":\"oss-demo-access\",\"namespace\":\"ai-tenant-rails-lab\"},\"spec\":{\"modelRefs\":[{\"name\":\"gpt-oss-20b\",\"namespace\":\"oss-rails-lab\"}],\"subjects\":{\"groups\":[],\"users\":[\"system:serviceaccount:oss-rails-lab:oss-pii-only\",\"system:serviceaccount:oss-rails-lab:oss-protected\"]}}}\n"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/authpolicy-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRefs": [
+      {
+        "name": "gpt-oss-20b",
+        "namespace": "oss-rails-lab"
+      }
+    ],
+    "subjects": {
+      "users": [
+        "system:serviceaccount:oss-rails-lab:oss-pii-only",
+        "system:serviceaccount:oss-rails-lab:oss-protected"
+      ]
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

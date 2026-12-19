@@ -1,0 +1,15 @@
+interface:
+  display_name: Guardrail Lab for OpenShift Console
+  short_description: Compare default-tenant PII and Premium injection checks
+  default_prompt: Use $deploy-maas-guardrails-ui to update the console plugin, check
+    the default tenant PII and Premium model injection checks, and test dashboard-generated
+    API keys in the masked fields. Keep Direct NeMo optional.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

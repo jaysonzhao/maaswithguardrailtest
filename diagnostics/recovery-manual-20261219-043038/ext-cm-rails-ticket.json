@@ -1,0 +1,23 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "rails-config",
+    "namespace": "ng-maas-ticket",
+    "uid": "374efa7d-a17e-479f-9ccf-4c838843a870",
+    "labels": {
+      "nemo-guardrails-config": "true"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"data\":{\"config.yaml\":\"models:\\n  - type: main\\n    engine: openai\\n    model: granite-2b\\n    api_key_env_var: OPENAI_API_KEY\\n    parameters:\\n      base_url: \\\"http://granite-2b-predictor.vllm-staging.svc.cluster.local:8080/v1\\\"\\npassthrough: true\\nrails:\\n  config:\\n    regex_detection:\\n      input:\\n        patterns:\\n          - 'CASE-[0-9]{6}'\\n        case_insensitive: true\\n  input:\\n    flows:\\n      - regex check input\\n\",\"rails.co\":\"# Built-in regex check input flow.\\n\"},\"kind\":\"ConfigMap\",\"metadata\":{\"annotations\":{},\"name\":\"rails-config\",\"namespace\":\"ng-maas-ticket\"}}\n"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": null,
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

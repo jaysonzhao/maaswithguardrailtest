@@ -1,0 +1,44 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSSubscription",
+  "metadata": {
+    "name": "guard-privacy-plan",
+    "namespace": "models-as-a-service",
+    "uid": "ae0c106c-7a39-45f3-91d8-bd256c761f01",
+    "labels": {
+      "app.kubernetes.io/part-of": "dual-nemo-maas"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSSubscription\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/part-of\":\"dual-nemo-maas\"},\"name\":\"guard-privacy-plan\",\"namespace\":\"models-as-a-service\"},\"spec\":{\"modelRefs\":[{\"name\":\"guard-privacy\",\"namespace\":\"ng-maas-privacy\",\"tokenRateLimits\":[{\"limit\":20000,\"window\":\"1h\"}]}],\"owner\":{\"users\":[\"system:serviceaccount:ng-maas-privacy:maas-nemo\"]}}}\n"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/subscription-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRefs": [
+      {
+        "name": "guard-privacy",
+        "namespace": "ng-maas-privacy",
+        "tokenRateLimits": [
+          {
+            "limit": 20000,
+            "window": "1h"
+          }
+        ]
+      }
+    ],
+    "owner": {
+      "users": [
+        "system:serviceaccount:ng-maas-privacy:maas-nemo"
+      ]
+    },
+    "priority": 0
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

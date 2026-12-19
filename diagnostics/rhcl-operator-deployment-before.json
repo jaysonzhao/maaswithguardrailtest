@@ -1,0 +1,255 @@
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "4"
+        },
+        "creationTimestamp": "2026-11-23T02:37:11Z",
+        "generation": 282,
+        "labels": {
+            "app": "kuadrant",
+            "control-plane": "controller-manager",
+            "olm.deployment-spec-hash": "cSgx6JB0pnWNO7iGa8ah4obiOoAYVKLunDP936",
+            "olm.managed": "true",
+            "olm.owner": "rhcl-operator.v1.4.4",
+            "olm.owner.kind": "ClusterServiceVersion",
+            "olm.owner.namespace": "openshift-operators",
+            "operators.coreos.com/rhcl-operator.openshift-operators": ""
+        },
+        "name": "kuadrant-operator-controller-manager",
+        "namespace": "openshift-operators",
+        "ownerReferences": [
+            {
+                "apiVersion": "operators.coreos.com/v1alpha1",
+                "blockOwnerDeletion": false,
+                "controller": false,
+                "kind": "ClusterServiceVersion",
+                "name": "rhcl-operator.v1.4.4",
+                "uid": "76d82f9e-7013-41fa-993f-f19db158d22c"
+            }
+        ],
+        "resourceVersion": "57891325",
+        "uid": "e0f4b76c-e20e-478b-8bd8-8d49cdcb38d0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 1,
+        "selector": {
+            "matchLabels": {
+                "app": "kuadrant",
+                "control-plane": "controller-manager"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": "25%",
+                "maxUnavailable": "25%"
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "alm-examples": "[\n  {\n    \"apiVersion\": \"extensions.kuadrant.io/v1alpha1\",\n    \"kind\": \"OIDCPolicy\",\n    \"metadata\": {\n      \"name\": \"oidcpolicy-sample\"\n    },\n    \"spec\": {\n      \"provider\": {\n        \"cliendID\": \"exampleID\",\n        \"issuerURL\": \"https://idp.example.org/\"\n      },\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"HTTPRoute\",\n        \"name\": \"example-route\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.kuadrant.io/v1alpha1\",\n    \"kind\": \"PlanPolicy\",\n    \"metadata\": {\n      \"labels\": {\n        \"app.kubernetes.io/created-by\": \"kuadrant-operator\",\n        \"app.kubernetes.io/instance\": \"planpolicy-sample\",\n        \"app.kubernetes.io/managed-by\": \"kustomize\",\n        \"app.kubernetes.io/name\": \"planpolicy\",\n        \"app.kubernetes.io/part-of\": \"kuadrant-operator\"\n      },\n      \"name\": \"planpolicy-sample\"\n    },\n    \"spec\": {\n      \"plans\": [\n        {\n          \"limits\": {\n            \"daily\": 5\n          },\n          \"predicate\": \"has(auth.identity) \\u0026\\u0026 auth.identity.metadata.annotations[\\\"secret.kuadrant.io/plan-id\\\"] == \\\"gold\\\"\\n\",\n          \"tier\": \"gold\"\n        },\n        {\n          \"limits\": {\n            \"daily\": 2\n          },\n          \"predicate\": \"has(auth.identity) \\u0026\\u0026 auth.identity.metadata.annotations[\\\"secret.kuadrant.io/plan-id\\\"] == \\\"silver\\\"\\n\",\n          \"tier\": \"silver\"\n        },\n        {\n          \"limits\": {\n            \"daily\": 1\n          },\n          \"predicate\": \"has(auth.identity) \\u0026\\u0026 auth.identity.metadata.annotations[\\\"secret.kuadrant.io/plan-id\\\"] == \\\"bronze\\\"\\n\",\n          \"tier\": \"bronze\"\n        }\n      ],\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"HTTPRoute\",\n        \"name\": \"example-route\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"kuadrant.io/v1\",\n    \"kind\": \"AuthPolicy\",\n    \"metadata\": {\n      \"name\": \"authpolicy-sample\"\n    },\n    \"spec\": {\n      \"rules\": {\n        \"authentication\": {\n          \"apikey\": {\n            \"apiKey\": {\n              \"selector\": {}\n            },\n            \"credentials\": {\n              \"authorizationHeader\": {\n                \"prefix\": \"APIKEY\"\n              }\n            }\n          }\n        }\n      },\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"HTTPRoute\",\n        \"name\": \"toystore\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"kuadrant.io/v1\",\n    \"kind\": \"DNSPolicy\",\n    \"metadata\": {\n      \"name\": \"dnspolicy-sample\"\n    },\n    \"spec\": {\n      \"healthCheck\": {\n        \"protocol\": \"HTTP\"\n      },\n      \"providerRefs\": [\n        {\n          \"name\": \"provider-ref\"\n        }\n      ],\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"Gateway\",\n        \"name\": \"example-gateway\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"kuadrant.io/v1\",\n    \"kind\": \"RateLimitPolicy\",\n    \"metadata\": {\n      \"name\": \"ratelimitpolicy-sample\"\n    },\n    \"spec\": {\n      \"limits\": {\n        \"toys\": {\n          \"rates\": [\n            {\n              \"limit\": 50,\n              \"window\": \"1m\"\n            }\n          ]\n        }\n      },\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"HTTPRoute\",\n        \"name\": \"toystore\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"kuadrant.io/v1\",\n    \"kind\": \"TLSPolicy\",\n    \"metadata\": {\n      \"name\": \"tlspolicy-sample\"\n    },\n    \"spec\": {\n      \"issuerRef\": {\n        \"group\": \"cert-manager.io\",\n        \"kind\": \"ClusterIssuer\",\n        \"name\": \"self-signed-ca\"\n      },\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"Gateway\",\n        \"name\": \"example-gateway\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"kuadrant.io/v1alpha1\",\n    \"kind\": \"TokenRateLimitPolicy\",\n    \"metadata\": {\n      \"name\": \"token-limit-free\",\n      \"namespace\": \"gateway-system\"\n    },\n    \"spec\": {\n      \"limits\": {\n        \"free\": {\n          \"counters\": [\n            {\n              \"expression\": \"auth.identity.userid\"\n            }\n          ],\n          \"rates\": [\n            {\n              \"limit\": 20000,\n              \"window\": \"1d\"\n            }\n          ],\n          \"when\": [\n            {\n              \"predicate\": \"request.auth.claims[\\\"kuadrant.io/groups\\\"].split(\\\",\\\").exists(g, g == \\\"free\\\")\"\n            }\n          ]\n        },\n        \"gold\": {\n          \"counters\": [\n            {\n              \"expression\": \"auth.identity.userid\"\n            }\n          ],\n          \"rates\": [\n            {\n              \"limit\": 200000,\n              \"window\": \"1d\"\n            }\n          ],\n          \"when\": [\n            {\n              \"predicate\": \"request.auth.claims[\\\"kuadrant.io/groups\\\"].split(\\\",\\\").exists(g, g == \\\"gold\\\")\"\n            }\n          ]\n        }\n      },\n      \"targetRef\": {\n        \"group\": \"gateway.networking.k8s.io\",\n        \"kind\": \"Gateway\",\n        \"name\": \"my-llm-gateway\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"kuadrant.io/v1beta1\",\n    \"kind\": \"Kuadrant\",\n    \"metadata\": {\n      \"name\": \"kuadrant-sample\"\n    },\n    \"spec\": {}\n  }\n]",
+                    "capabilities": "Basic Install",
+                    "categories": "Integration \u0026 Delivery",
+                    "console.openshift.io/plugins": "[\"kuadrant-console-plugin\"]",
+                    "containerImage": "registry.redhat.io/rhcl-1/rhcl-rhel9-operator@sha256:5808e2d5cc807d07860b82f31db41fa78b3fe73eb1e5a2b19520cc274594346e",
+                    "createdAt": "2026-09-25T14:48:47Z",
+                    "description": "A Kubernetes Operator to manage the lifecycle of the Kuadrant system",
+                    "features.operators.openshift.io/cnf": "false",
+                    "features.operators.openshift.io/cni": "false",
+                    "features.operators.openshift.io/csi": "false",
+                    "features.operators.openshift.io/disconnected": "true",
+                    "features.operators.openshift.io/fips-compliant": "true",
+                    "features.operators.openshift.io/proxy-aware": "false",
+                    "features.operators.openshift.io/tls-profiles": "false",
+                    "features.operators.openshift.io/token-auth-aws": "false",
+                    "features.operators.openshift.io/token-auth-azure": "false",
+                    "features.operators.openshift.io/token-auth-gcp": "false",
+                    "olm.operatorGroup": "global-operators",
+                    "olm.operatorNamespace": "openshift-operators",
+                    "olm.targetNamespaces": "",
+                    "operatorframework.io/properties": "{\"properties\":[{\"type\":\"olm.gvk\",\"value\":{\"group\":\"devportal.kuadrant.io\",\"kind\":\"APIKey\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"devportal.kuadrant.io\",\"kind\":\"APIKeyApproval\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"devportal.kuadrant.io\",\"kind\":\"APIKeyRequest\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"devportal.kuadrant.io\",\"kind\":\"APIProduct\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"extensions.kuadrant.io\",\"kind\":\"OIDCPolicy\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"extensions.kuadrant.io\",\"kind\":\"PlanPolicy\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"extensions.kuadrant.io\",\"kind\":\"TelemetryPolicy\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"kuadrant.io\",\"kind\":\"AuthPolicy\",\"version\":\"v1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"kuadrant.io\",\"kind\":\"DNSPolicy\",\"version\":\"v1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"kuadrant.io\",\"kind\":\"Kuadrant\",\"version\":\"v1beta1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"kuadrant.io\",\"kind\":\"RateLimitPolicy\",\"version\":\"v1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"kuadrant.io\",\"kind\":\"TLSPolicy\",\"version\":\"v1\"}},{\"type\":\"olm.gvk\",\"value\":{\"group\":\"kuadrant.io\",\"kind\":\"TokenRateLimitPolicy\",\"version\":\"v1alpha1\"}},{\"type\":\"olm.package\",\"value\":{\"packageName\":\"rhcl-operator\",\"version\":\"1.4.4\"}},{\"type\":\"olm.package.required\",\"value\":{\"packageName\":\"authorino-operator\",\"versionRange\":\"1.4.4\"}},{\"type\":\"olm.package.required\",\"value\":{\"packageName\":\"dns-operator\",\"versionRange\":\"1.4.3\"}},{\"type\":\"olm.package.required\",\"value\":{\"packageName\":\"limitador-operator\",\"versionRange\":\"1.4.3\"}},{\"type\":\"olm.package.required\",\"value\":{\"packageName\":\"authorino-operator\",\"versionRange\":\"1.4.4\"}},{\"type\":\"olm.package.required\",\"value\":{\"packageName\":\"dns-operator\",\"versionRange\":\"1.4.3\"}},{\"type\":\"olm.package.required\",\"value\":{\"packageName\":\"limitador-operator\",\"versionRange\":\"1.4.3\"}}]}",
+                    "operators.openshift.io/valid-subscription": "[\"Red Hat Connectivity Link\"]",
+                    "operators.operatorframework.io/builder": "operator-sdk-v1.33.0",
+                    "operators.operatorframework.io/project_layout": "go.kubebuilder.io/v4",
+                    "repository": "https://github.com/Kuadrant/kuadrant-operator",
+                    "support": "kuadrant"
+                },
+                "labels": {
+                    "app": "kuadrant",
+                    "control-plane": "controller-manager"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "--leader-elect"
+                        ],
+                        "command": [
+                            "/manager"
+                        ],
+                        "env": [
+                            {
+                                "name": "EXTENSIONS_DIR",
+                                "value": "/extensions"
+                            },
+                            {
+                                "name": "EXTENSIONS_DESCRIPTOR_SERVICE_PORT",
+                                "value": "50051"
+                            },
+                            {
+                                "name": "RELATED_IMAGE_WASMSHIM",
+                                "value": "registry.access.redhat.com/rhcl-1/wasm-shim-rhel9@sha256:ecbee99f15c2ced156b27a22921205f646f5e616a66c87f1444392131e25b113"
+                            },
+                            {
+                                "name": "RELATED_IMAGE_DEVELOPERPORTAL",
+                                "value": "registry.redhat.io/rhcl-1/developer-portal-controller-rhel9@sha256:20b84f5f704489b1f2a47336c57961142d69a2b758c572acc9b47641def53cbd"
+                            },
+                            {
+                                "name": "RELATED_IMAGE_CONSOLE_PLUGIN_LATEST",
+                                "value": "registry.redhat.io/rhcl-1/rhcl-console-plugin-rhel9@sha256:98f8b0359d409125d4c8f23e8da134b104a4543d18fd9f597ab9bca2066609bf"
+                            },
+                            {
+                                "name": "RELATED_IMAGE_CONSOLE_PLUGIN_PF5",
+                                "value": "registry.redhat.io/rhcl-1/rhcl-console-plugin-rhel9@sha256:bef9f669af994794039685559a42918c2ccda7c77a8ea31576ad49d54449a019"
+                            },
+                            {
+                                "name": "OPERATOR_NAMESPACE",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.namespace"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "ISTIO_GATEWAY_CONTROLLER_NAMES",
+                                "value": "openshift.io/gateway-controller/v1"
+                            },
+                            {
+                                "name": "OPERATOR_CONDITION_NAME",
+                                "value": "rhcl-operator.v1.4.4"
+                            }
+                        ],
+                        "image": "registry.redhat.io/rhcl-1/rhcl-rhel9-operator@sha256:5808e2d5cc807d07860b82f31db41fa78b3fe73eb1e5a2b19520cc274594346e",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/healthz",
+                                "port": 8081,
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 15,
+                            "periodSeconds": 20,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "name": "manager",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "metrics",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 50051,
+                                "name": "grpc",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 8082,
+                                "name": "wasm",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/readyz",
+                                "port": 8081,
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 5,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "200m",
+                                "memory": "300Mi"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "200Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp/kuadrant",
+                                "name": "extensions-socket-volume"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "runAsNonRoot": true
+                },
+                "serviceAccount": "kuadrant-operator-controller-manager",
+                "serviceAccountName": "kuadrant-operator-controller-manager",
+                "terminationGracePeriodSeconds": 10,
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "extensions-socket-volume"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-23T02:37:11Z",
+                "lastUpdateTime": "2026-12-18T14:27:42Z",
+                "message": "ReplicaSet \"kuadrant-operator-controller-manager-5fd5ff8795\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-12-19T03:11:45Z",
+                "lastUpdateTime": "2026-12-19T03:11:45Z",
+                "message": "Deployment does not have minimum availability.",
+                "reason": "MinimumReplicasUnavailable",
+                "status": "False",
+                "type": "Available"
+            }
+        ],
+        "observedGeneration": 282,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+    }
+}

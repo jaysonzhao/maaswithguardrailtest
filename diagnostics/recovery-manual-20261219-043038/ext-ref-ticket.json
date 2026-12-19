@@ -1,0 +1,30 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSModelRef",
+  "metadata": {
+    "name": "guard-ticket",
+    "namespace": "ng-maas-ticket",
+    "uid": "f797ec48-aef7-4337-8e9b-6db84837c5f2",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"maas.opendatahub.io/v1alpha1\",\"kind\":\"MaaSModelRef\",\"metadata\":{\"annotations\":{\"openshift.io/description\":\"Guardrail profile ticket routed to granite-2b.\",\"openshift.io/display-name\":\"Granite 2B via NeMo ticket\"},\"name\":\"guard-ticket\",\"namespace\":\"ng-maas-ticket\"},\"spec\":{\"modelRef\":{\"kind\":\"ExternalModel\",\"name\":\"guard-ticket\"}}}\n",
+      "openshift.io/description": "Guardrail profile ticket routed to granite-2b.",
+      "openshift.io/display-name": "Granite 2B via NeMo ticket"
+    },
+    "finalizers": [
+      "maas.opendatahub.io/model-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "modelRef": {
+      "kind": "ExternalModel",
+      "name": "guard-ticket"
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

@@ -1,0 +1,18 @@
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: NemoGuardrails
+metadata:
+  name: lab-nemo
+  namespace: maas-guardrails-ui
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+  annotations:
+    security.opendatahub.io/enable-auth: "true"
+spec:
+  replicas: 1
+  exposeRoute: false
+  aiGatewayMode: false
+  nemoConfigs:
+    - name: default-pii
+      configMaps: [lab-default-pii]
+    - name: default-injection
+      configMaps: [lab-default-injection]
+      default: true

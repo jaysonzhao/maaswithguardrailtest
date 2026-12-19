@@ -1,0 +1,32 @@
+{
+  "apiVersion": "inference.opendatahub.io/v1alpha1",
+  "kind": "ExternalProvider",
+  "metadata": {
+    "name": "guard-privacy-provider",
+    "namespace": "ng-maas-privacy",
+    "uid": "218945c2-ad21-4b98-b8a0-26b1f6d38687",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"inference.opendatahub.io/v1alpha1\",\"kind\":\"ExternalProvider\",\"metadata\":{\"annotations\":{},\"name\":\"guard-privacy-provider\",\"namespace\":\"ng-maas-privacy\"},\"spec\":{\"auth\":{\"secretRef\":{\"name\":\"nemo-provider-key\"},\"type\":\"apikey\"},\"endpoint\":\"rails-ng-maas-privacy.apps.ocp.qmgmn.sandbox483.opentlc.com\",\"provider\":\"openai\"}}\n"
+    },
+    "finalizers": [
+      "inference.opendatahub.io/external-provider-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "auth": {
+      "secretRef": {
+        "name": "nemo-provider-key"
+      },
+      "type": "apikey"
+    },
+    "endpoint": "rails-ng-maas-privacy.apps.ocp.qmgmn.sandbox483.opentlc.com",
+    "provider": "openai"
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

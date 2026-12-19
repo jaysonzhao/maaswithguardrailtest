@@ -1,0 +1,20 @@
+[
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/guardrail-lab",
+      "component": {"$codeRef": "Page.GuardrailLabPage"}
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "guardrail-lab",
+      "name": "Guardrail Lab",
+      "href": "/guardrail-lab",
+      "perspective": "admin",
+      "section": "home"
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "AITenant",
+  "metadata": {
+    "name": "models-as-a-service",
+    "namespace": "ai-tenants",
+    "uid": "227ec807-56c0-4727-819a-dd7fcc832fd6",
+    "labels": null,
+    "annotations": null,
+    "finalizers": [
+      "maas.opendatahub.io/aitenant-cleanup"
+    ],
+    "ownerReferences": [
+      {
+        "apiVersion": "maas.opendatahub.io/v1alpha1",
+        "kind": "Config",
+        "name": "default",
+        "uid": "ebfa69ee-2710-4350-97b8-5d43ef4866e1"
+      }
+    ]
+  },
+  "spec": {
+    "gateway": {
+      "name": "maas-default-gateway"
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

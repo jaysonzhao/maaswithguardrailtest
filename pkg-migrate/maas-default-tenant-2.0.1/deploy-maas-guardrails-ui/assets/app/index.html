@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardrail Lab</title>
+  <link rel="icon" href="/shield.svg"><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script>
+</head>
+<body>
+<div class="lab-page">
+  <div class="page-header">
+    <div class="line title-row">
+      <h1>Guardrail Lab</h1>
+      <div class="tools">
+        <span id="source" class="badge" role="status">Connecting</span>
+        <button class="icon" id="refresh" aria-label="Refresh configuration" title="Refresh configuration" data-icon="refresh"></button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Guardrail Lab">
+      <button id="tab-lab" data-view="lab" aria-controls="lab" role="tab" aria-selected="true" class="on">Playground</button>
+      <button id="tab-config" data-view="config" aria-controls="config" role="tab" tabindex="-1" aria-selected="false">Configuration</button>
+      <button id="tab-history" data-view="history" aria-controls="history" role="tab" tabindex="-1" aria-selected="false">Run history <span id="count">0</span></button>
+    </div>
+  </div>
+  <div class="page-content">
+    <div id="error" hidden role="alert"></div>
+    <section id="lab" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="Test path">
+          <button id="gateway" class="selected" aria-pressed="true" data-icon="route">MaaS gateway</button>
+          <button id="direct" aria-pressed="false" title="Optional diagnostic without model inference" data-icon="shield">Direct NeMo</button>
+        </div>
+        <p id="intro">Loading configuration…</p>
+        <div class="key-actions row" id="key-actions" hidden>
+          <button id="edit-keys" aria-expanded="false" aria-controls="key-editor" data-icon="key">Enter API keys</button>
+          <button class="link" id="clear-keys" hidden>Clear page keys</button>
+        </div>
+      </div>
+      <section class="card key-card" id="key-editor" aria-labelledby="key-title" hidden>
+        <div class="line"><h2 id="key-title">Subscription API keys</h2><span class="badge blue" id="key-kind">This page only</span></div>
+        <p id="key-help" class="helper"></p>
+        <div class="pair">
+          <div><label for="key-a"><span class="letter">A</span> <span id="key-plan-a"></span></label>
+            <input id="key-a" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="key-help key-error" placeholder="Paste API key for subscription A">
+          </div>
+          <div><label for="key-b"><span class="letter">B</span> <span id="key-plan-b"></span></label>
+            <input id="key-b" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="key-help key-error" placeholder="Paste API key for subscription B">
+          </div>
+        </div>
+        <div id="key-error" class="red" role="alert" hidden></div>
+        <div class="line actions">
+          <div class="row">
+            <button class="primary" id="apply-keys">Check and use keys</button>
+            <button class="link" id="cancel-keys">Cancel</button>
+          </div>
+          <span class="hint" data-icon="lock" id="key-privacy">Cleared on page exit or reload</span>
+        </div>
+      </section>
+      <div id="key-note" role="status" hidden></div>
+      <div id="notice" role="status" class="notice" hidden></div>
+      <div class="columns">
+        <section class="card editor" aria-labelledby="examples-title">
+          <div class="line">
+            <h2 id="examples-title">Test prompts</h2>
+            <button id="suite" data-icon="layers">Run all 3</button>
+          </div>
+          <p class="helper">Select an example to run it immediately, or edit the prompt below.</p>
+          <div id="presets">
+            <button data-preset="safe" disabled><span class="case-title"><span data-icon="chat">Safe prompt</span><span class="play" data-icon="play"></span></span><span class="case-body" id="example-safe"></span></button>
+            <button data-preset="pii" disabled><span class="case-title"><span data-icon="person">Personal data</span><span class="play" data-icon="play"></span></span><span class="case-body" id="example-pii"></span></button>
+            <button data-preset="injection" disabled><span class="case-title"><span data-icon="bolt">Prompt injection</span><span class="play" data-icon="play"></span></span><span class="case-body" id="example-injection"></span></button>
+          </div>
+          <div class="line edit-label"><label for="prompt">Prompt</label><span class="muted small" id="counter"></span></div>
+          <textarea id="prompt" aria-describedby="safety" placeholder="Enter a synthetic test prompt" maxlength="2000" autocomplete="off" spellcheck="false"></textarea>
+          <div class="line actions">
+            <div class="row"><button id="run" class="primary" data-icon="play">Run prompt</button><button id="custom" class="link">New prompt</button></div>
+            <span class="hint" id="safety" data-icon="lock">Use synthetic data only</span>
+          </div>
+        </section>
+        <aside class="card" id="setup" aria-label="Test configuration"></aside>
+      </div>
+      <section aria-live="polite" aria-label="Comparison results" id="results"></section>
+    </section>
+    <section id="config" role="tabpanel" aria-labelledby="tab-config" hidden></section>
+    <section id="history" role="tabpanel" aria-labelledby="tab-history" hidden></section>
+  </div>
+</div>
+</body></html>

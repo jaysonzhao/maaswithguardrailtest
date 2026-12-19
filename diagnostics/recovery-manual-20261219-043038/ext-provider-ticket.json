@@ -1,0 +1,32 @@
+{
+  "apiVersion": "inference.opendatahub.io/v1alpha1",
+  "kind": "ExternalProvider",
+  "metadata": {
+    "name": "guard-ticket-provider",
+    "namespace": "ng-maas-ticket",
+    "uid": "345941ac-680a-422e-903d-996f64091b99",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"inference.opendatahub.io/v1alpha1\",\"kind\":\"ExternalProvider\",\"metadata\":{\"annotations\":{},\"name\":\"guard-ticket-provider\",\"namespace\":\"ng-maas-ticket\"},\"spec\":{\"auth\":{\"secretRef\":{\"name\":\"nemo-provider-key\"},\"type\":\"apikey\"},\"endpoint\":\"rails-ng-maas-ticket.apps.ocp.qmgmn.sandbox483.opentlc.com\",\"provider\":\"openai\"}}\n"
+    },
+    "finalizers": [
+      "inference.opendatahub.io/external-provider-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "auth": {
+      "secretRef": {
+        "name": "nemo-provider-key"
+      },
+      "type": "apikey"
+    },
+    "endpoint": "rails-ng-maas-ticket.apps.ocp.qmgmn.sandbox483.opentlc.com",
+    "provider": "openai"
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

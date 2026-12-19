@@ -1,0 +1,36 @@
+{
+  "apiVersion": "inference.opendatahub.io/v1alpha1",
+  "kind": "ExternalModel",
+  "metadata": {
+    "name": "guard-privacy",
+    "namespace": "ng-maas-privacy",
+    "uid": "fc277265-a058-49b0-b1c0-9bc8a97d3d9d",
+    "labels": null,
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"inference.opendatahub.io/v1alpha1\",\"kind\":\"ExternalModel\",\"metadata\":{\"annotations\":{},\"name\":\"guard-privacy\",\"namespace\":\"ng-maas-privacy\"},\"spec\":{\"externalProviderRefs\":[{\"apiFormat\":\"openai-chat\",\"path\":\"/v1/chat/completions\",\"ref\":{\"name\":\"guard-privacy-provider\"},\"targetModel\":\"granite-2b\",\"weight\":100}],\"modelName\":\"guard-privacy\"}}\n"
+    },
+    "finalizers": [
+      "inference.opendatahub.io/external-model-attachment-cleanup"
+    ],
+    "ownerReferences": null
+  },
+  "spec": {
+    "externalProviderRefs": [
+      {
+        "apiFormat": "openai-chat",
+        "path": "/v1/chat/completions",
+        "ref": {
+          "name": "guard-privacy-provider"
+        },
+        "targetModel": "granite-2b",
+        "weight": 100
+      }
+    ],
+    "modelName": "guard-privacy"
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}

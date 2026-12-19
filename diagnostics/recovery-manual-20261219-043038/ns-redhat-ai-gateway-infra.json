@@ -1,0 +1,18 @@
+{
+  "name": "redhat-ai-gateway-infra",
+  "labels": {
+    "app.kubernetes.io/managed-by": "ai-gateway-operator",
+    "app.kubernetes.io/part-of": "ai-gateway",
+    "kubernetes.io/metadata.name": "redhat-ai-gateway-infra",
+    "maas.opendatahub.io/gateway-access": "true",
+    "maas.opendatahub.io/gateway-access-rails-lab": "true",
+    "opendatahub.io/generated-namespace": "true",
+    "openshift-pipelines.tekton.dev/namespace-reconcile-version": "1.24.5",
+    "openshift-pipelines.tekton.dev/namespace-trusted-configmaps-version": "1.24.5",
+    "pod-security.kubernetes.io/audit": "baseline",
+    "pod-security.kubernetes.io/audit-version": "latest",
+    "pod-security.kubernetes.io/warn": "baseline",
+    "pod-security.kubernetes.io/warn-version": "latest",
+    "trustyai.opendatahub.io/nemo-guardrails-workload": "true"
+  }
+}

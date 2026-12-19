@@ -1,0 +1,38 @@
+{
+  "apiVersion": "aigateway.opendatahub.io/v1alpha1",
+  "kind": "AIGuardrail",
+  "metadata": {
+    "name": "oss-checks",
+    "namespace": "models-as-a-service",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "models-as-a-service"
+    }
+  },
+  "spec": {
+    "provider": {
+      "nemo": {
+        "ref": {
+          "name": "oss-nemo"
+        },
+        "timeout": "5s"
+      }
+    },
+    "checks": [
+      {
+        "name": "pii",
+        "configId": "default-pii",
+        "phases": [
+          "Input"
+        ]
+      },
+      {
+        "name": "prompt-injection",
+        "configId": "default-injection",
+        "phases": [
+          "Input"
+        ]
+      }
+    ]
+  }
+}

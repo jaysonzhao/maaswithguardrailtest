@@ -1,0 +1,25 @@
+{
+  "apiVersion": "v1",
+  "kind": "ServiceAccount",
+  "metadata": {
+    "name": "oss-pii-only",
+    "namespace": "oss-rails-lab",
+    "uid": "c97769f6-fc2a-4a79-8524-e59bcf0b52cf",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"ServiceAccount\",\"metadata\":{\"annotations\":{},\"name\":\"oss-pii-only\",\"namespace\":\"oss-rails-lab\"}}\n",
+      "openshift.io/internal-registry-pull-secret-ref": "oss-pii-only-dockercfg-bxrq4"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": null,
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": false
+}

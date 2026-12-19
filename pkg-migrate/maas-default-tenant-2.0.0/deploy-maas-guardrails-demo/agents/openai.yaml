@@ -1,0 +1,15 @@
+interface:
+  display_name: Default-tenant MaaS Guardrails
+  short_description: Migrate GPT-OSS guardrails and compare two MaaS plans
+  default_prompt: Use $deploy-maas-guardrails-demo to check the default tenant, plan
+    retirement of the two legacy model stacks and rails-lab, then apply authorized
+    changes and verify the console comparison.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

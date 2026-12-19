@@ -1,0 +1,49 @@
+{
+  "apiVersion": "aigateway.opendatahub.io/v1alpha1",
+  "kind": "AIGuardrail",
+  "metadata": {
+    "name": "oss-checks",
+    "namespace": "ai-tenant-rails-lab",
+    "uid": "3bdbfe5c-4a05-4ebc-be48-3e6b5d7dbc48",
+    "labels": {
+      "app.kubernetes.io/managed-by": "maas-oss-demo",
+      "demo.openshift.ai/tenant": "rails-lab"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"aigateway.opendatahub.io/v1alpha1\",\"kind\":\"AIGuardrail\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/managed-by\":\"maas-oss-demo\",\"demo.openshift.ai/tenant\":\"rails-lab\"},\"name\":\"oss-checks\",\"namespace\":\"ai-tenant-rails-lab\"},\"spec\":{\"checks\":[{\"configId\":\"default-pii\",\"name\":\"pii\",\"phases\":[\"Input\"]},{\"configId\":\"default-injection\",\"name\":\"prompt-injection\",\"phases\":[\"Input\"]}],\"provider\":{\"nemo\":{\"ref\":{\"name\":\"oss-nemo\"}},\"timeout\":\"5s\"}}}\n"
+    },
+    "finalizers": null,
+    "ownerReferences": null
+  },
+  "spec": {
+    "checks": [
+      {
+        "configId": "default-pii",
+        "name": "pii",
+        "phases": [
+          "Input"
+        ]
+      },
+      {
+        "configId": "default-injection",
+        "name": "prompt-injection",
+        "phases": [
+          "Input"
+        ]
+      }
+    ],
+    "provider": {
+      "nemo": {
+        "ref": {
+          "name": "oss-nemo"
+        }
+      },
+      "timeout": "5s"
+    }
+  },
+  "users": null,
+  "subjects": null,
+  "roleRef": null,
+  "rules": null,
+  "automountServiceAccountToken": null
+}
