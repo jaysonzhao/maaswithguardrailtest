@@ -1,0 +1,44 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: rails-lab-gateway
+  namespace: openshift-ingress
+  labels:
+    kuadrant.io/gateway: "true"
+  annotations:
+    security.opendatahub.io/authorino-tls-bootstrap: "true"
+    opendatahub.io/managed: "false"
+spec:
+  gatewayClassName: data-science-gateway-class
+  infrastructure:
+    parametersRef:
+      group: ""
+      kind: ConfigMap
+      name: maas-gw-options
+  listeners:
+  - name: http
+    port: 80
+    protocol: HTTP
+    hostname: rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com
+    allowedRoutes:
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            maas.opendatahub.io/gateway-access: "true"
+  - name: https
+    port: 443
+    protocol: HTTPS
+    hostname: rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - group: ""
+        kind: Secret
+        name: cert-manager-ingress-cert
+    allowedRoutes:
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            maas.opendatahub.io/gateway-access: "true"

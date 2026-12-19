@@ -1,0 +1,8 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: AITenant
+metadata:
+  name: rails-lab
+  namespace: ai-tenants
+spec:
+  gateway:
+    name: rails-lab-gateway

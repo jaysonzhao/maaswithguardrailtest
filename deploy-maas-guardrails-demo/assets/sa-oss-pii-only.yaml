@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: oss-pii-only
+  namespace: __MODEL_NS__
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: "__TENANT__"
+automountServiceAccountToken: false

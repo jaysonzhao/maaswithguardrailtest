@@ -1,0 +1,37 @@
+apiVersion: serving.kserve.io/__LLM_VERSION__
+kind: LLMInferenceService
+metadata:
+  name: __MODEL_REF__
+  namespace: __MODEL_NS__
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: "__TENANT__"
+  annotations:
+    openshift.io/display-name: "GPT-OSS-20B · MaaS guardrails"
+spec:
+  replicas: 1
+  model:
+    name: __MODEL_REF__
+    uri: "__MODEL_URI__"
+  router:
+    route: {}
+    gateway:
+      refs:
+        - name: __GW__
+          namespace: __GW_NS__
+  template:
+    containers:
+      - name: main
+        # Use the CUDA runtime supplied by the installed KServe/llm-d configuration.
+        args:
+          - --max-model-len=8192
+          - --enable-force-include-usage
+        resources:
+          requests:
+            cpu: "2"
+            memory: 16Gi
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "4"
+            memory: 32Gi
+            nvidia.com/gpu: "1"

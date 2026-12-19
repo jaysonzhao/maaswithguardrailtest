@@ -1,0 +1,12 @@
+{
+  "spec": {
+    "components": {
+      "aigateway": {
+        "managementState": "Managed",
+        "modelsAsAService": {"managementState": "Managed"}
+      },
+      "kserve": {"managementState": "Managed"},
+      "trustyai": {"managementState": "Managed"}
+    }
+  }
+}

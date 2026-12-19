@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: rails-lab-gateway
+  namespace: openshift-ingress
+spec:
+  host: rails-lab.apps.ocp.qmgmn.sandbox483.opentlc.com
+  port:
+    targetPort: 443
+  tls:
+    termination: passthrough
+  to:
+    kind: Service
+    name: rails-lab-gateway-data-science-gateway-class
+    weight: 100
+  wildcardPolicy: None

@@ -1,0 +1,17 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  name: oss-demo-access
+  namespace: __TENANT_NS__
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: "__TENANT__"
+spec:
+  modelRefs:
+    - name: gpt-oss-20b
+      namespace: __MODEL_NS__
+  subjects:
+    groups: []
+    users:
+      - "system:serviceaccount:__MODEL_NS__:oss-pii-only"
+      - "system:serviceaccount:__MODEL_NS__:oss-protected"

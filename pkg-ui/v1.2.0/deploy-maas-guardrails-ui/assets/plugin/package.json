@@ -1,0 +1,26 @@
+{
+  "name": "guardrail-lab",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {"build": "webpack --mode production --config webpack.config.js"},
+  "dependencies": {
+    "@openshift-console/dynamic-plugin-sdk": "4.22.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@openshift-console/dynamic-plugin-sdk-webpack": "4.22.0",
+    "ajv": "8.17.1",
+    "typescript": "5.9.3",
+    "webpack": "5.105.4",
+    "webpack-cli": "6.0.1"
+  },
+  "consolePlugin": {
+    "name": "guardrail-lab",
+    "version": "1.2.0",
+    "displayName": "Guardrail Lab",
+    "description": "Compare NeMo input checks and default-tenant MaaS requests",
+    "exposedModules": {"Page": "./Page"},
+    "dependencies": {"@console/pluginAPI": ">=4.22.0-0"}
+  }
+}

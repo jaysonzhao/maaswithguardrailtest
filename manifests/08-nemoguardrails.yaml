@@ -1,0 +1,20 @@
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: NemoGuardrails
+metadata:
+  name: oss-nemo
+  namespace: ai-tenant-rails-lab
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: rails-lab
+spec:
+  aiGatewayMode: true
+  exposeRoute: false
+  replicas: 1
+  nemoConfigs:
+  - name: default-pii
+    configMaps:
+    - trustyai-service-operator-nemo-guardrails-default-pii
+  - name: default-injection
+    default: true
+    configMaps:
+    - rails-prompt-injection

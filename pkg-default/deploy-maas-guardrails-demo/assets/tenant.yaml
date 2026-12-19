@@ -1,0 +1,11 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: AITenant
+metadata:
+  name: __TENANT__
+  namespace: __MGMT_NS__
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: "__TENANT__"
+spec:
+  gateway:
+    name: __GW__

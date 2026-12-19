@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: guardrail-lab
+  namespace: maas-guardrails-ui
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: guardrail-lab-ca
+  namespace: maas-guardrails-ui
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+  annotations:
+    service.beta.openshift.io/inject-cabundle: "true"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: guardrail-lab
+  namespace: maas-guardrails-ui
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+spec:
+  podSelector:
+    matchLabels: {app: guardrail-lab}
+  policyTypes: [Ingress]
+  ingress: []
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: guardrail-lab
+  namespace: maas-guardrails-ui
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+spec:
+  selector: {app: guardrail-lab}
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+  type: ClusterIP

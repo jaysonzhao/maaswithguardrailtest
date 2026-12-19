@@ -1,0 +1,23 @@
+apiVersion: aigateway.opendatahub.io/v1alpha1
+kind: AIGuardrail
+metadata:
+  name: oss-checks
+  namespace: ai-tenant-rails-lab
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: rails-lab
+spec:
+  provider:
+    nemo:
+      ref:
+        name: oss-nemo
+    timeout: 5s
+  checks:
+  - name: pii
+    configId: default-pii
+    phases:
+    - Input
+  - name: prompt-injection
+    configId: default-injection
+    phases:
+    - Input

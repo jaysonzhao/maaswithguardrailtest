@@ -1,0 +1,18 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: __GW__-access
+  namespace: __GW_NS__
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: "__TENANT__"
+spec:
+  host: "__HOST__"
+  to:
+    kind: Service
+    name: __GW_SVC__
+  port:
+    targetPort: __HTTPS_PORT__
+  tls:
+    termination: passthrough
+    insecureEdgeTerminationPolicy: None

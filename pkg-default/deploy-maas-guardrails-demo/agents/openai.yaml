@@ -1,0 +1,13 @@
+interface:
+  display_name: MaaS Guardrails for GPT-OSS on OpenShift AI 3.6
+  short_description: Preview default MaaS plans and test NeMo on rails-lab
+  default_prompt: Use $deploy-maas-guardrails-demo to check for external model conflicts, show two preview subscriptions on the default OpenShift AI dashboard, and verify real NeMo PII and injection checks on rails-lab.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MaaS Guardrails for GPT-OSS on OpenShift AI 3.6"
+  short_description: "Deploy and compare tenant and subscription guardrails"
+  default_prompt: "Use $deploy-maas-guardrails-demo to check MaaS, deploy GPT-OSS-20B and compare tenant PII masking with subscription-specific prompt injection protection."

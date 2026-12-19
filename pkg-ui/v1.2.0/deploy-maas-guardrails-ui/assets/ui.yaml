@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guardrail-lab
+  namespace: maas-guardrails-ui
+  labels: {app.kubernetes.io/managed-by: guardrail-lab}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: guardrail-lab}
+  template:
+    metadata:
+      labels: {app: guardrail-lab}
+    spec:
+      serviceAccountName: guardrail-lab
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ui
+          image: registry.access.redhat.com/ubi9/nodejs-22-minimal:latest
+          command: ["node", "/opt/lab/server.js"]
+          ports: [{name: http, containerPort: 8080}]
+          env:
+            - {name: PLAN_A, value: gpt-oss-20b-free}
+            - {name: PLAN_B, value: gpt-oss-20b-premium}
+            - {name: MAAS_HOST, value: ""}
+            - {name: API_VERSIONS, value: "{}"}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          volumeMounts:
+            - {name: app, mountPath: /opt/lab, readOnly: true}
+            - {name: keys, mountPath: /var/run/maas, readOnly: true}
+            - {name: service-ca, mountPath: /var/run/nemo-ca, readOnly: true}
+            - {name: gateway-ca, mountPath: /var/run/maas-ca, readOnly: true}
+      volumes:
+        - name: app
+          configMap: {name: guardrail-lab-code}
+        - name: keys
+          secret: {secretName: guardrail-lab-keys, optional: true, defaultMode: 0440}
+        - name: service-ca
+          configMap: {name: guardrail-lab-ca}
+        - name: gateway-ca
+          configMap: {name: guardrail-lab-gateway-ca, optional: true}

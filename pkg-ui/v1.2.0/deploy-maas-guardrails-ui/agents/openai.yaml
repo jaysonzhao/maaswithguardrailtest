@@ -1,0 +1,15 @@
+interface:
+  display_name: Guardrail Lab for OpenShift Console
+  short_description: Compare two MaaS subscriptions in the console
+  default_prompt: Use $deploy-maas-guardrails-ui to update the OpenShift console plugin,
+    verify that MaaS gateway opens by default, compare two GPT-OSS subscription keys
+    and keep Direct NeMo available for diagnostics.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

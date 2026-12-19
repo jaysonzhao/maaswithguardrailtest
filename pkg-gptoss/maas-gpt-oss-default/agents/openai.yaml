@@ -1,0 +1,13 @@
+interface:
+  display_name: MaaS Guardrails for GPT-OSS on OpenShift AI 3.6
+  short_description: Switch to default GPT-OSS and check MaaS guardrails
+  default_prompt: Use $deploy-maas-guardrails-demo to stop the rails-lab GPT-OSS service, reuse the existing llm/gpt-oss-20b on models-as-a-service, check external conflicts and verify the default endpoint.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

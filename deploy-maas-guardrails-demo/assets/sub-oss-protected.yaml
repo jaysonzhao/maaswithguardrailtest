@@ -1,0 +1,24 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  name: oss-protected
+  namespace: __TENANT_NS__
+  labels:
+    app.kubernetes.io/managed-by: maas-oss-demo
+    demo.openshift.ai/tenant: "__TENANT__"
+spec:
+  owner:
+    groups: []
+    users:
+      - "system:serviceaccount:__MODEL_NS__:oss-protected"
+  priority: 20
+  modelRefs:
+    - name: gpt-oss-20b
+      namespace: __MODEL_NS__
+      tokenRateLimits:
+        - limit: 30000
+          window: 1m
+      guardrails:
+        - ref:
+            name: oss-checks
+          checks: [prompt-injection]
